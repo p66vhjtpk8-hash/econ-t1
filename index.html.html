@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Econ 9EC0" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Edexcel Economics A (9EC0) — Theme 1 A* Master Engine v4</title>
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --sub: #f1f5f9; --inp: #ffffff;
+      --bdr: #e2e8f0; --bdr2: #cbd5e1; --txt: #0f172a; --mut: #475569; --fnt: #64748b;
+      --acc: #4f46e5; --acc2: #4338ca; --accs: rgba(79,70,229,.11);
+      --em: #059669; --ems: rgba(5,150,105,.12);
+      --rs: #e11d48; --rss: rgba(225,29,72,.12);
+      --am: #d97706; --ams: rgba(217,119,6,.13);
+      --sk: #0284c7; --sks: rgba(2,132,199,.12);
+      --pu: #7c3aed; --pus: rgba(124,58,237,.12);
+      --sh: 0 1px 3px rgba(15,23,42,.06);
+      --rad: 16px; --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px);
+    }
+    html.dark {
+      --bg: #0b1120; --card: #111827; --sub: #1e293b; --inp: #0f172a;
+      --bdr: #1f2937; --bdr2: #334155; --txt: #f8fafc; --mut: #cbd5e1; --fnt: #94a3b8;
+      --acc: #6366f1; --acc2: #818cf8; --accs: rgba(99,102,241,.18);
+      --em: #10b981; --ems: rgba(16,185,129,.16);
+      --rs: #f43f5e; --rss: rgba(244,63,94,.16);
+      --am: #f59e0b; --ams: rgba(245,158,11,.16);
+      --sk: #38bdf8; --sks: rgba(56,189,248,.16);
+      --pu: #a78bfa; --pus: rgba(167,139,250,.16);
+      --sh: 0 4px 16px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--txt); line-height: 1.5;
+    }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; padding: 0; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .hdr {
+      position: sticky; top: 0; z-index: 40; background: var(--card);
+      border-bottom: 1px solid var(--bdr); padding-top: var(--st);
+    }
+    .hdr-in {
+      max-width: 1140px; margin: 0 auto; padding: 0 16px; height: 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-align: left; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #312e81); color: #fde047;
+      font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(79,70,229,.35);
+    }
+    .dnav { display: none; gap: 4px; align-items: center; }
+    .npill {
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      color: var(--mut); transition: .15s;
+    }
+    .npill:hover { background: var(--sub); color: var(--txt); }
+    .npill.active { background: var(--accs); color: var(--acc); }
+    .ibtn {
+      padding: 8px 11px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: var(--sub); color: var(--mut); border: 1px solid var(--bdr);
+    }
+    .ibtn:hover { color: var(--txt); border-color: var(--bdr2); }
+
+    /* Main & Mobile Nav */
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 18px 16px calc(88px + var(--sb)); }
+    .mnav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--card); border-top: 1px solid var(--bdr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + var(--sb));
+    }
+    .mtab {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 2px; border-radius: 10px; font-size: 10px; font-weight: 700;
+      color: var(--fnt); position: relative;
+    }
+    .mtab.active { color: var(--acc); background: var(--accs); }
+    .mtab svg { width: 19px; height: 19px; }
+    .mbdg {
+      position: absolute; top: 1px; right: 12%; background: var(--rs); color: #fff;
+      font-size: 9px; font-weight: 800; padding: 1px 4px; border-radius: 99px; min-width: 15px; text-align: center;
+    }
+
+    /* Layout Helpers */
+    .card { background: var(--card); border: 1px solid var(--bdr); border-radius: var(--rad); padding: 18px; box-shadow: var(--sh); }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%);
+      border: 1px solid #312e81; color: #f8fafc; border-radius: var(--rad); padding: 20px; box-shadow: var(--sh);
+    }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btw { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .g2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .g4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+    h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .mut { color: var(--mut); font-size: 13px; }
+    .fnt { color: var(--fnt); font-size: 12px; }
+
+    /* Badges & Buttons */
+    .bdg { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .b-acc { background: var(--accs); color: var(--acc); }
+    .b-em { background: var(--ems); color: var(--em); }
+    .b-rs { background: var(--rss); color: var(--rs); }
+    .b-am { background: var(--ams); color: var(--am); }
+    .b-sk { background: var(--sks); color: var(--sk); }
+    .b-pu { background: var(--pus); color: var(--pu); }
+    .b-nt { background: var(--sub); color: var(--mut); }
+    @keyframes pulseDue { 0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)} 50%{box-shadow:0 0 0 6px rgba(245,158,11,0)} }
+    .pulse-due { animation: pulseDue 1.8s infinite; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 15px; border-radius: 11px; font-size: 13px; font-weight: 700; transition: .14s;
+    }
+    .btn:active:not(:disabled) { transform: scale(.98); }
+    .btn-p { background: var(--acc); color: #fff; }
+    .btn-p:hover:not(:disabled) { background: var(--acc2); }
+    .btn-e { background: var(--em); color: #fff; }
+    .btn-r { background: var(--rs); color: #fff; }
+    .btn-a { background: var(--am); color: #fff; }
+    .btn-s { background: var(--sub); color: var(--txt); border: 1px solid var(--bdr); }
+    .btn-s:hover:not(:disabled) { border-color: var(--bdr2); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+
+    .pbar { width: 100%; height: 8px; background: var(--sub); border-radius: 99px; overflow: hidden; }
+    .pfill { height: 100%; border-radius: 99px; transition: width .3s ease; background: var(--acc); }
+
+    .stile { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .sval { font-size: 19px; font-weight: 800; line-height: 1.2; }
+    .slbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #cbd5e1; margin-top: 2px; }
+
+    /* Chips & Spec Pills */
+    .chip {
+      padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: var(--card); border: 1px solid var(--bdr); color: var(--mut); transition: .14s;
+    }
+    .chip:hover, .chip.active { border-color: var(--acc); color: var(--acc); background: var(--accs); }
+    .spill {
+      padding: 5px 9px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--bdr); background: var(--sub); color: var(--mut);
+    }
+    .spill:hover { border-color: var(--acc); color: var(--acc); }
+
+    /* Runner Options & Inputs */
+    .opt {
+      width: 100%; text-align: left; padding: 13px 15px; border-radius: 12px;
+      border: 2px solid var(--bdr); background: var(--card);
+      display: flex; align-items: flex-start; gap: 11px; font-size: 14px; font-weight: 600; transition: .14s;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--acc); background: var(--accs); }
+    .okey {
+      flex-shrink: 0; width: 25px; height: 25px; border-radius: 7px; background: var(--sub);
+      color: var(--mut); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+    .opt.ok { border-color: var(--em); background: var(--ems); }
+    .opt.ok .okey { background: var(--em); color: #fff; }
+    .opt.bad { border-color: var(--rs); background: var(--rss); }
+    .opt.bad .okey { background: var(--rs); color: #fff; }
+    .opt.dim { opacity: .5; }
+
+    .tinp, .spad {
+      width: 100%; padding: 12px 14px; border-radius: 11px; border: 2px solid var(--bdr2);
+      background: var(--inp); color: var(--txt); font-size: 15px; font-weight: 600; outline: none;
+    }
+    .tinp:focus, .spad:focus { border-color: var(--acc); }
+    .spad { min-height: 78px; resize: vertical; font-size: 13.5px; font-weight: 500; }
+
+    .rbox { border-radius: 12px; padding: 14px 16px; border: 1px solid var(--bdr); font-size: 13.5px; line-height: 1.55; }
+    .rbox.ok { background: var(--ems); border-color: var(--em); }
+    .rbox.bad { background: var(--rss); border-color: var(--rs); }
+
+    .ms-chk {
+      display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px;
+      border-radius: 9px; background: var(--sub); font-size: 13px; cursor: pointer;
+    }
+    .ms-chk input { margin-top: 3px; width: 15px; height: 15px; accent-color: var(--em); }
+
+    /* Forecast Chart */
+    .fchart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 120px; padding-top: 14px; }
+    .fcol { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
+    .fbwrap { width: 100%; max-width: 34px; height: 74px; background: var(--sub); border-radius: 7px; display: flex; align-items: flex-end; overflow: hidden; }
+    .fbar { width: 100%; background: var(--acc); border-radius: 7px 7px 0 0; transition: height .3s; min-height: 2px; }
+    .fbar.today { background: var(--am); }
+
+    /* Diagram Vault & Inline SVGs */
+    .dsvg-wrap {
+      background: var(--sub); border: 1px solid var(--bdr); border-radius: 14px;
+      padding: 14px; display: flex; justify-content: center; overflow-x: auto;
+    }
+    .esvg { width: 100%; max-width: 440px; height: auto; }
+    .esvg text { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+    .exp-panel { background: var(--sub); border: 1px solid var(--bdr); border-radius: 12px; padding: 14px; }
+    .exp-panel h4 { margin: 0 0 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--acc); }
+    .exp-panel ul { margin: 0; padding-left: 17px; font-size: 13px; color: var(--mut); display: flex; flex-direction: column; gap: 4px; }
+
+    /* Table */
+    .twrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { padding: 10px 14px; font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--fnt); background: var(--sub); border-bottom: 1px solid var(--bdr); }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--bdr); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Modal & Toast */
+    .mback {
+      position: fixed; inset: 0; z-index: 60; background: rgba(2,6,23,.72);
+      display: flex; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(4px);
+    }
+    .mcard {
+      background: var(--card); border: 1px solid var(--bdr); border-radius: 18px;
+      max-width: 500px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,.45);
+    }
+    .toast {
+      position: fixed; bottom: calc(74px + var(--sb)); left: 50%; transform: translateX(-50%); z-index: 70;
+      background: #0f172a; color: #fff; border: 1px solid #334155; padding: 10px 18px;
+      border-radius: 99px; font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    }
+
+    @media (min-width: 820px) {
+      .dnav { display: flex; }
+      .mnav { display: none; }
+      .wrap { padding: 24px 24px 48px; }
+      .g2 { grid-template-columns: repeat(2, 1fr); }
+      .g4 { grid-template-columns: repeat(4, 1fr); }
+      .toast { bottom: 24px; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="hdr">
+    <div class="hdr-in">
+      <button class="brand" onclick="switchTab('practice')">
+        <div class="logo">9EC0</div>
+        <div>
+          <div style="font-size:15px;font-weight:800;line-height:1.15;">Edexcel Economics A</div>
+          <div style="font-size:11px;font-weight:700;color:var(--acc);">Theme 1 A* Master Engine v4</div>
+        </div>
+      </button>
+
+      <nav class="dnav">
+        <button class="npill active" id="dn-practice" onclick="switchTab('practice')">Practice (100)</button>
+        <button class="npill" id="dn-recall" onclick="switchTab('recall')">Cold Recall (44)</button>
+        <button class="npill" id="dn-anki" onclick="switchTab('anki')">Anki Review <span id="dn-due" class="bdg b-am" style="margin-left:3px;">0</span></button>
+        <button class="npill" id="dn-diagrams" onclick="switchTab('diagrams')">Diagrams (11)</button>
+        <button class="npill" id="dn-mastery" onclick="switchTab('mastery')">Mastery</button>
+      </nav>
+
+      <div class="row" style="gap:6px;">
+        <button class="ibtn" onclick="openSettings()">Settings</button>
+        <button class="ibtn hidden" id="btn-exit-run" onclick="exitRunner()">&larr; Exit</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="wrap">
+
+    <!-- ==================== TAB 1: PRACTICE (100 MCQs) ==================== -->
+    <section id="tab-practice" class="stack">
+      <div class="hero">
+        <div class="btw" style="align-items:flex-start;gap:14px;">
+          <div style="max-width:620px;">
+            <span class="bdg" style="background:rgba(250,204,21,.16);color:#fde047;border:1px solid rgba(250,204,21,.35);">
+              9EC0 Theme 1 &bull; 100 MCQs + 44 Cold Recall + 11 Interactive Graphs
+            </span>
+            <h1 style="margin-top:8px;">Theme 1: Markets &amp; Market Failure</h1>
+            <p style="margin:6px 0 0;font-size:13.5px;color:#cbd5e1;">
+              Unified <strong style="color:#fff;">144-item Anki 3-Pass Engine</strong>: wrong answers recycle immediately until you nail them; clean passes return at <strong style="color:#fff;">+1d &rarr; +4d &rarr; +7d &rarr; A* Mastered</strong>.
+            </p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:255px;">
+            <div class="stile"><div class="sval" id="h-due" style="color:#fbbf24;">0</div><div class="slbl">Due Now</div></div>
+            <div class="stile"><div class="sval" id="h-mast" style="color:#34d399;">0/144</div><div class="slbl">3/3 Locked</div></div>
+            <div class="stile"><div class="sval" id="h-acc" style="color:#818cf8;">&mdash;</div><div class="slbl">Accuracy</div></div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,255,255,.12);">
+          <button class="btn btn-a" id="btn-h-due" onclick="startAnkiDue('all')">Start Due Review (0)</button>
+          <button class="btn btn-p" onclick="startMCQ({type:'all'})">Practice All 100 MCQs</button>
+          <button class="btn" style="background:rgba(255,255,255,.12);color:#fff;" onclick="switchTab('recall')">Cold Recall (44)</button>
+          <button class="btn" style="background:rgba(255,255,255,.12);color:#fff;" onclick="switchTab('diagrams')">Diagram Vault (11)</button>
+        </div>
+      </div>
+
+      <!-- Angle Filters -->
+      <div class="card" style="padding:14px 16px;">
+        <div class="btw" style="margin-bottom:8px;">
+          <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--fnt);">Filter 100 MCQs by Exam Angle</span>
+          <span class="fnt">12+ MCQs include inline SVG diagrams</span>
+        </div>
+        <div class="row" id="angle-bar"></div>
+      </div>
+
+      <!-- 4 Section Cards -->
+      <div class="g2" id="sec-cards"></div>
+    </section>
+
+    <!-- ==================== TAB 2: COLD RECALL (44 CARDS, 4 TYPES) ==================== -->
+    <section id="tab-recall" class="stack hidden">
+      <div class="card stack" style="border-color:var(--acc);">
+        <div class="btw">
+          <div>
+            <h2>Blank-Page Cold Recall (44 Cards — All Open)</h2>
+            <p class="mut" style="margin:4px 0 0;">Zero multiple-choice safety net. Filter by <strong>Topic (1.1&ndash;1.4)</strong> and <strong>Card Type</strong>, then drill straight into your Anki 3-pass schedule.</p>
+          </div>
+          <button class="btn btn-p" id="btn-start-recall-filtered" onclick="startFilteredRecall()">Start Filtered Recall (44)</button>
+        </div>
+
+        <div class="stack" style="gap:8px;padding-top:6px;border-top:1px solid var(--bdr);">
+          <div class="row">
+            <span class="fnt" style="font-weight:800;min-width:52px;">Topic:</span>
+            <button class="chip active" id="rt-all" onclick="setRecallTopic('all')">All Topics</button>
+            <button class="chip" id="rt-1.1" onclick="setRecallTopic('1.1')">1.1 Nature</button>
+            <button class="chip" id="rt-1.2" onclick="setRecallTopic('1.2')">1.2 Markets</button>
+            <button class="chip" id="rt-1.3" onclick="setRecallTopic('1.3')">1.3 Failure</button>
+            <button class="chip" id="rt-1.4" onclick="setRecallTopic('1.4')">1.4 Intervention</button>
+          </div>
+          <div class="row">
+            <span class="fnt" style="font-weight:800;min-width:52px;">Type:</span>
+            <button class="chip active" id="rk-all" onclick="setRecallType('all')">All Types (44)</button>
+            <button class="chip" id="rk-def" onclick="setRecallType('def')">Definitions &amp; Distinctions (12)</button>
+            <button class="chip" id="rk-calc" onclick="setRecallType('calc')">Quantitative Maths (10)</button>
+            <button class="chip" id="rk-bdiag" onclick="setRecallType('bdiag')">Blind Diagrams (11)</button>
+            <button class="chip" id="rk-mech" onclick="setRecallType('mech')">Mechanisms &amp; A* Eval (11)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Category Summary Cards -->
+      <div class="g2" id="recall-cat-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: ANKI REVIEW ==================== -->
+    <section id="tab-anki" class="stack hidden">
+      <div class="card stack">
+        <div class="btw">
+          <div>
+            <h2>Anki 3-Pass Spaced Repetition Hub</h2>
+            <p class="mut" style="margin:4px 0 0;">Unified across all <strong>144 items</strong> (100 MCQs + 44 Cold Recall). Wrong answers recycle immediately; clean passes step <strong>+1d &rarr; +4d &rarr; +7d &rarr; A* Mastered</strong>.</p>
+          </div>
+          <div class="row">
+            <button class="btn btn-a" id="btn-anki-due" onclick="startAnkiDue(ankiFilter)">Start Due Review (0)</button>
+            <button class="btn btn-s" id="btn-anki-cram" onclick="startAnkiCram(ankiFilter)">Study Ahead (Cram Weak/Pending)</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <span class="fnt" style="font-weight:700;">Queue Filter:</span>
+          <button class="chip active" id="af-all" onclick="setAnkiFilter('all')">All 144 Items</button>
+          <button class="chip" id="af-mcq" onclick="setAnkiFilter('mcq')">MCQs Only</button>
+          <button class="chip" id="af-recall" onclick="setAnkiFilter('recall')">Cold Recall Only</button>
+        </div>
+
+        <div class="g4">
+          <div class="card" style="padding:14px;background:var(--sub);box-shadow:none;">
+            <div class="fnt">Due Now</div>
+            <div style="font-size:24px;font-weight:800;color:var(--am);" id="ak-now">0</div>
+          </div>
+          <div class="card" style="padding:14px;background:var(--sub);box-shadow:none;">
+            <div class="fnt">Tomorrow</div>
+            <div style="font-size:24px;font-weight:800;color:var(--sk);" id="ak-tom">0</div>
+          </div>
+          <div class="card" style="padding:14px;background:var(--sub);box-shadow:none;">
+            <div class="fnt">Next 7 Days</div>
+            <div style="font-size:24px;font-weight:800;color:var(--acc);" id="ak-7d">0</div>
+          </div>
+          <div class="card" style="padding:14px;background:var(--sub);box-shadow:none;">
+            <div class="fnt">A* Mastered (3/3)</div>
+            <div style="font-size:24px;font-weight:800;color:var(--em);" id="ak-mas">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>7-Day Due Review Forecast</h3>
+        <p class="fnt" style="margin:3px 0 0;">Scheduled cards due from Today through +6 days.</p>
+        <div class="fchart" id="ak-forecast"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DIAGRAM VAULT (11 GRAPHS) ==================== -->
+    <section id="tab-diagrams" class="stack hidden">
+      <div class="card stack">
+        <div>
+          <h2>Theme 1 Interactive Diagram Vault (All 11 Graphs)</h2>
+          <p class="mut" style="margin:4px 0 0;">Toggle shift states on any examinable Theme 1 diagram to see exact curve movements, shaded areas, formulas, and A* examiner traps.</p>
+        </div>
+        <div class="row" id="diag-selector" style="gap:6px;"></div>
+      </div>
+
+      <div class="card stack">
+        <div class="btw">
+          <div>
+            <span class="bdg b-acc" id="dv-spec">1.1.4</span>
+            <h2 id="dv-title" style="margin-top:4px;">1. Concave vs Linear PPF &amp; Pivotal Shifts</h2>
+          </div>
+        </div>
+        <div class="row" id="dv-states" style="gap:6px;"></div>
+        <div class="dsvg-wrap" id="dv-svg"></div>
+        <div class="g2">
+          <div class="exp-panel"><h4>A. What Shifts Each Curve</h4><ul id="dv-shifts"></ul></div>
+          <div class="exp-panel"><h4>B. Step-by-Step Adjustment Mechanism</h4><ul id="dv-mech"></ul></div>
+          <div class="exp-panel"><h4>C. Shaded Areas &amp; Exact Maths</h4><ul id="dv-maths"></ul></div>
+          <div class="exp-panel"><h4>D. Examiner Traps &amp; A* Evaluation</h4><ul id="dv-eval"></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SPEC MASTERY MATRIX ==================== -->
+    <section id="tab-mastery" class="stack hidden">
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div style="padding:18px 20px;border-bottom:1px solid var(--bdr);">
+          <h2>Edexcel 9EC0 Spec Mastery Matrix (1.1.1 &ndash; 1.4.2)</h2>
+          <p class="mut" style="margin:4px 0 0;">Separate MCQ &amp; Cold Recall progress across all 22 specification codes. Pulses <span class="bdg b-am">Review Due</span> when spaced cards expire.</p>
+        </div>
+        <div class="twrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th><th>Specification Topic</th><th>MCQs</th><th>Cold Recall</th><th>Status</th><th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="mat-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIFIED STUDY RUNNER ==================== -->
+    <section id="view-runner" class="stack hidden" style="max-width:790px;margin:0 auto;">
+      <div class="card" style="padding:13px 16px;">
+        <div class="btw" style="margin-bottom:8px;">
+          <span id="rn-lbl" style="font-size:13px;font-weight:800;color:var(--acc);">Session</span>
+          <div class="row" style="gap:8px;">
+            <span id="rn-recycled" class="bdg b-rs hidden">Recycled &mdash; Retry</span>
+            <span id="rn-rem" style="font-size:13px;font-weight:800;">1 / 10</span>
+          </div>
+        </div>
+        <div class="pbar"><div class="pfill" id="rn-pbar" style="width:0%"></div></div>
+      </div>
+
+      <div class="card stack">
+        <div class="row" style="gap:6px;">
+          <span class="bdg b-nt" id="rn-spec">1.1.1</span>
+          <span class="bdg b-acc" id="rn-tag">Concept</span>
+          <span class="bdg b-sk" id="rn-streak">0/3</span>
+        </div>
+
+        <!-- Inline SVG Diagram (for MCQs with diagrams AND Blind Diagram Recall) -->
+        <div id="rn-svg" class="dsvg-wrap hidden"></div>
+
+        <h2 id="rn-q" style="font-size:16.5px;line-height:1.5;"></h2>
+
+        <!-- MCQ Zone -->
+        <div id="z-mcq" class="stack hidden" style="gap:9px;"></div>
+
+        <!-- Numeric Calc Zone -->
+        <div id="z-calc" class="stack hidden">
+          <div class="row">
+            <input type="text" id="calc-inp" class="tinp" placeholder="Type exact value (e.g. -0.6, £2,500, +11%)..." autocomplete="off" />
+            <button class="btn btn-p" id="btn-calc-chk" onclick="checkCalc()" style="min-width:125px;">Check Answer</button>
+          </div>
+          <div class="fnt" id="calc-hint"></div>
+        </div>
+
+        <!-- Flashcard / Definition / Mechanism Zone -->
+        <div id="z-flash" class="stack hidden">
+          <textarea id="flash-pad" class="spad" placeholder="Optional scratchpad: write your exact definition, chain of reasoning, or evaluation points before revealing..."></textarea>
+          <button class="btn btn-p" id="btn-flash-rev" onclick="revealRecall()">Reveal Mark Scheme (Space)</button>
+        </div>
+
+        <!-- Blind Diagram Zone -->
+        <div id="z-bdiag" class="stack hidden">
+          <p class="mut" style="margin:0;">Recall every <strong>[?]</strong> label, curve shift, equilibrium coordinate, and shaded area before revealing.</p>
+          <button class="btn btn-p" id="btn-bdiag-rev" onclick="revealRecall()">Reveal Annotated Diagram &amp; Mark Scheme (Space)</button>
+        </div>
+
+        <!-- Anki Status Pill & Feedback -->
+        <div id="rn-anki-pill" class="hidden"></div>
+        <div id="rn-fb" class="rbox hidden"></div>
+
+        <!-- Self-Grade Buttons for Definitions / Blind Diagrams / Mechanisms -->
+        <div id="rn-selfgrade" class="row hidden" style="gap:10px;">
+          <button class="btn btn-r" onclick="gradeSelf(false)" style="flex:1;">Missed &mdash; Recycle Now</button>
+          <button class="btn btn-e" onclick="gradeSelf(true)" style="flex:1;">Nailed It &mdash; Pass</button>
+        </div>
+
+        <div class="btw" style="padding-top:10px;border-top:1px solid var(--bdr);">
+          <span class="fnt">Desktop keys: 1&ndash;4 MCQ &bull; Space Reveal &bull; Enter Next</span>
+          <button class="btn btn-p hidden" id="btn-rn-next" onclick="nextCard()">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SESSION SUMMARY ==================== -->
+    <section id="view-sum" class="stack hidden" style="max-width:600px;margin:0 auto;">
+      <div class="card stack" style="text-align:center;padding:26px 20px;">
+        <div style="width:58px;height:58px;margin:0 auto;border-radius:16px;background:var(--ems);color:var(--em);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;">A*</div>
+        <div>
+          <h2 id="sum-t">Session Complete!</h2>
+          <p class="mut" id="sum-s" style="margin:4px 0 0;">All recycled cards cleared and Anki intervals updated.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--sub);padding:14px;border-radius:12px;">
+          <div><div style="font-size:22px;font-weight:800;color:var(--em);" id="sum-ok">0</div><div class="fnt">Clean Passes</div></div>
+          <div><div style="font-size:22px;font-weight:800;color:var(--rs);" id="sum-lap">0</div><div class="fnt">Recycled</div></div>
+          <div><div style="font-size:22px;font-weight:800;color:var(--acc);" id="sum-tot">0</div><div class="fnt">Completed</div></div>
+        </div>
+        <div class="row" style="justify-content:center;">
+          <button class="btn btn-p" onclick="exitRunner()">Return to Hub</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="mnav">
+    <button class="mtab active" id="mn-practice" onclick="switchTab('practice')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Practice</span>
+    </button>
+    <button class="mtab" id="mn-recall" onclick="switchTab('recall')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Recall</span>
+    </button>
+    <button class="mtab" id="mn-anki" onclick="switchTab('anki')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Anki</span>
+      <span class="mbdg hidden" id="mn-due">0</span>
+    </button>
+    <button class="mtab" id="mn-diagrams" onclick="switchTab('diagrams')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 16 4-6 4 4 5-8"/></svg><span>Graphs</span>
+    </button>
+    <button class="mtab" id="mn-mastery" onclick="switchTab('mastery')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Matrix</span>
+    </button>
+  </nav>
+
+  <!-- ==================== SETTINGS & BACKUP MODAL ==================== -->
+  <div id="set-modal" class="mback hidden">
+    <div class="mcard stack">
+      <div class="btw">
+        <h2>Settings, Backup &amp; iPhone PWA</h2>
+        <button class="ibtn" onclick="closeSettings()">Close</button>
+      </div>
+      <label class="btw" style="cursor:pointer;padding:10px 12px;border-radius:10px;background:var(--sub);">
+        <span style="font-size:13px;font-weight:700;">Dark Mode</span>
+        <input type="checkbox" id="opt-dark" onchange="toggleDark(this.checked)" style="width:18px;height:18px;accent-color:var(--acc);" />
+      </label>
+      <label class="btw" style="cursor:pointer;padding:10px 12px;border-radius:10px;background:var(--sub);">
+        <span style="font-size:13px;font-weight:700;">Shuffle Question Order</span>
+        <input type="checkbox" id="opt-shufq" onchange="setPref('shuffleQ',this.checked)" style="width:18px;height:18px;accent-color:var(--acc);" />
+      </label>
+      <label class="btw" style="cursor:pointer;padding:10px 12px;border-radius:10px;background:var(--sub);">
+        <span style="font-size:13px;font-weight:700;">Shuffle MCQ Choices</span>
+        <input type="checkbox" id="opt-shufo" onchange="setPref('shuffleOpt',this.checked)" style="width:18px;height:18px;accent-color:var(--acc);" />
+      </label>
+
+      <div class="exp-panel">
+        <h4>Install on iPhone Home Screen</h4>
+        <ul>
+          <li>Save this file as <strong>index.html</strong> and drag its folder onto <strong>Netlify Drop</strong> or <strong>GitHub Pages</strong>.</li>
+          <li>Open your HTTPS link in <strong>Safari</strong> &rarr; tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="stack" style="gap:8px;padding-top:6px;border-top:1px solid var(--bdr);">
+        <div style="font-size:13px;font-weight:700;">Export / Import Save Code</div>
+        <div class="row">
+          <button class="btn btn-p btn-sm" onclick="copySave()">Copy Save Code</button>
+          <button class="btn btn-s btn-sm" onclick="dlJSON()">Download .json</button>
+          <button class="btn btn-r btn-sm" onclick="openResetConfirm()">Reset Progress</button>
+        </div>
+        <textarea id="imp-box" class="spad" style="min-height:64px;" placeholder="Paste Save Code or JSON backup to restore..."></textarea>
+        <div class="row">
+          <button class="btn btn-e btn-sm" onclick="importSave()">Restore Code</button>
+          <label class="btn btn-s btn-sm" style="cursor:pointer;">Upload .json<input type="file" accept=".json" onchange="importFile(event)" class="hidden" /></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div id="rst-modal" class="mback hidden">
+    <div class="mcard stack" style="max-width:380px;">
+      <h3>Reset All Progress?</h3>
+      <p class="mut" style="margin:0;">This permanently clears all 144 Anki streaks, due dates, and Spec Mastery tiers.</p>
+      <div class="row" style="justify-content:flex-end;">
+        <button class="btn btn-s btn-sm" onclick="closeResetConfirm()">Cancel</button>
+        <button class="btn btn-r btn-sm" onclick="doReset()">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // =========================================================================
+    // 1. EDEXCEL 9EC0 THEME 1 METADATA
+    // =========================================================================
+    const SECTIONS = [
+      { id:"1.1", title:"1.1 Nature of Economics", desc:"Models, positive/normative, scarcity, PPFs, division of labour, money, Smith/Hayek/Marx.", specs:["1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","1.1.6"] },
+      { id:"1.2", title:"1.2 How Markets Work", desc:"Rationality, demand/supply, PED/YED/XED/PES, price mechanism, surplus, taxes/subsidies, behavioural.", specs:["1.2.1","1.2.2","1.2.3","1.2.4","1.2.5","1.2.6","1.2.7","1.2.8","1.2.9","1.2.10"] },
+      { id:"1.3", title:"1.3 Market Failure", desc:"Partial/complete failure, all 4 externalities, welfare loss, public/quasi-public goods, information gaps.", specs:["1.3.1","1.3.2","1.3.3","1.3.4"] },
+      { id:"1.4", title:"1.4 Government Intervention", desc:"Taxes, subsidies, max/min prices, permits, state provision, regulation, all 4 failure causes.", specs:["1.4.1","1.4.2"] }
+    ];
+
+    const SPEC_TITLES = {
+      "1.1.1":"Economics as a Social Science","1.1.2":"Positive & Normative Statements","1.1.3":"The Economic Problem",
+      "1.1.4":"Production Possibility Frontiers","1.1.5":"Specialisation & Division of Labour","1.1.6":"Free Market, Mixed & Command Economies",
+      "1.2.1":"Rational Decision Making","1.2.2":"Demand","1.2.3":"Price, Income & Cross Elasticities","1.2.4":"Supply",
+      "1.2.5":"Elasticity of Supply","1.2.6":"Price Determination","1.2.7":"Price Mechanism","1.2.8":"Consumer & Producer Surplus",
+      "1.2.9":"Indirect Taxes & Subsidies","1.2.10":"Alternative Views of Consumer Behaviour","1.3.1":"Types of Market Failure",
+      "1.3.2":"Externalities","1.3.3":"Public Goods","1.3.4":"Information Gaps","1.4.1":"Government Intervention in Markets","1.4.2":"Government Failure"
+    };
+
+    // =========================================================================
+    // 2. UNIFIED INLINE SVG GENERATOR (11 DIAGRAMS — FULL & BLIND [?] MODES)
+    // =========================================================================
+    function renderSVG(id, st, blind = false) {
+      const m = (lbl) => blind ? "[?]" : lbl;
+      const ax = (y, x) => `<line x1="48" y1="18" x2="48" y2="190" stroke="currentColor" stroke-width="2"/><line x1="48" y1="190" x2="365" y2="190" stroke="currentColor" stroke-width="2"/><text x="6" y="26" font-size="11" font-weight="700" fill="currentColor">${y}</text><text x="310" y="208" font-size="11" font-weight="700" fill="currentColor">${x}</text>`;
+
+      if (id === "ppf") {
+        let b = "";
+        if (st === "out") b = `<path d="M 48 64 Q 185 74 218 190" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5,4"/><path d="M 48 34 Q 245 48 292 190" fill="none" stroke="#10b981" stroke-width="3"/><text x="158" y="112" font-size="11" font-weight="700" fill="#64748b">${m("PPF1")}</text><text x="252" y="102" font-size="11" font-weight="700" fill="#10b981">${m("PPF2 (Growth)")}</text>`;
+        else if (st === "in") b = `<path d="M 48 36 Q 240 48 286 190" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5,4"/><path d="M 48 76 Q 170 84 202 190" fill="none" stroke="#f43f5e" stroke-width="3"/><text x="242" y="100" font-size="11" font-weight="700" fill="#64748b">${m("PPF1")}</text><text x="128" y="128" font-size="11" font-weight="700" fill="#f43f5e">${m("PPF2 (Shrunk)")}</text>`;
+        else if (st === "piv") b = `<path d="M 48 44 Q 180 56 210 190" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5,4"/><path d="M 48 44 Q 250 56 306 190" fill="none" stroke="#6366f1" stroke-width="3"/><text x="160" y="110" font-size="11" font-weight="700" fill="#64748b">${m("PPF1")}</text><text x="266" y="110" font-size="11" font-weight="700" fill="#6366f1">${m("PPF2 (Pivotal)")}</text><circle cx="122" cy="142" r="4.5" fill="#f43f5e"/><text x="102" y="158" font-size="10" font-weight="700" fill="#f43f5e">${m("A (Unemp)")}</text><circle cx="182" cy="112" r="4.5" fill="#10b981"/><text x="188" y="112" font-size="10" font-weight="700" fill="#10b981">${m("B (Actual Growth)")}</text><line x1="127" y1="139" x2="176" y2="115" stroke="#10b981" stroke-width="1.8" stroke-dasharray="3,2"/>`;
+        else if (st === "lin") b = `<line x1="48" y1="42" x2="290" y2="190" stroke="#6366f1" stroke-width="3"/><text x="175" y="96" font-size="11" font-weight="700" fill="#6366f1">${m("Constant Opp. Cost")}</text>`;
+        else b = `<path d="M 48 42 Q 210 52 248 190" fill="none" stroke="#6366f1" stroke-width="3"/><circle cx="145" cy="135" r="4.5" fill="#f43f5e"/><text x="102" y="152" font-size="10.5" font-weight="700" fill="#f43f5e">${m("A (Inefficient)")}</text><circle cx="192" cy="88" r="4.5" fill="#10b981"/><text x="200" y="88" font-size="10.5" font-weight="700" fill="#10b981">${m("B (Prod. Efficient)")}</text><circle cx="275" cy="65" r="4.5" fill="#f59e0b"/><text x="242" y="54" font-size="10.5" font-weight="700" fill="#f59e0b">${m("C (Unattainable)")}</text>`;
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Capital","Consumer")}${b}</svg>`;
+      }
+
+      if (id === "ds") {
+        let b = "";
+        if (st === "dr") b = `<line x1="65" y1="175" x2="310" y2="42" stroke="#64748b" stroke-width="2.5"/><text x="314" y="45" font-size="11" font-weight="700" fill="#64748b">S</text><line x1="65" y1="52" x2="255" y2="178" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5,4"/><text x="258" y="178" font-size="11" font-weight="700" fill="#64748b">D1</text><line x1="115" y1="36" x2="315" y2="168" stroke="#10b981" stroke-width="3"/><text x="318" y="168" font-size="11" font-weight="700" fill="#10b981">${m("D2")}</text><text x="155" y="112" font-size="10.5" font-weight="800" fill="#10b981">${m("P1→P2, Q1→Q2")}</text>`;
+        else if (st === "sl") b = `<line x1="75" y1="38" x2="310" y2="178" stroke="#6366f1" stroke-width="2.5"/><text x="314" y="178" font-size="11" font-weight="700" fill="#6366f1">D</text><line x1="115" y1="178" x2="315" y2="52" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5,4"/><text x="318" y="56" font-size="11" font-weight="700" fill="#64748b">S1</text><line x1="65" y1="158" x2="255" y2="38" stroke="#f43f5e" stroke-width="3"/><text x="258" y="42" font-size="11" font-weight="700" fill="#f43f5e">${m("S2")}</text><text x="175" y="102" font-size="10.5" font-weight="800" fill="#f43f5e">${m("P rises, Q falls")}</text>`;
+        else if (st === "ex") b = `<line x1="75" y1="38" x2="305" y2="176" stroke="#6366f1" stroke-width="2.5"/><line x1="75" y1="176" x2="305" y2="38" stroke="#64748b" stroke-width="2.5"/><line x1="48" y1="74" x2="295" y2="74" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/><text x="140" y="68" font-size="10.5" font-weight="800" fill="#f59e0b">${m("Excess Supply (Qs > Qd)")}</text><line x1="48" y1="144" x2="295" y2="144" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,3"/><text x="140" y="160" font-size="10.5" font-weight="800" fill="#f43f5e">${m("Excess Demand (Qd > Qs)")}</text>`;
+        else b = `<line x1="75" y1="38" x2="305" y2="176" stroke="#6366f1" stroke-width="2.5"/><text x="309" y="178" font-size="11" font-weight="700" fill="#6366f1">D</text><line x1="75" y1="176" x2="305" y2="38" stroke="#64748b" stroke-width="2.5"/><text x="309" y="42" font-size="11" font-weight="700" fill="#64748b">S</text><line x1="48" y1="107" x2="190" y2="107" stroke="currentColor" stroke-dasharray="3,3"/><line x1="190" y1="107" x2="190" y2="190" stroke="currentColor" stroke-dasharray="3,3"/><text x="22" y="111" font-size="10.5" font-weight="700" fill="currentColor">${m("Pe")}</text><text x="184" y="206" font-size="10.5" font-weight="700" fill="currentColor">${m("Qe")}</text>`;
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Price","Quantity")}${b}</svg>`;
+      }
+
+      if (id === "ped") {
+        let b = "";
+        if (st === "ext") b = `<line x1="120" y1="32" x2="120" y2="190" stroke="#f43f5e" stroke-width="2.8"/><text x="76" y="26" font-size="10.5" font-weight="700" fill="#f43f5e">${m("PED = 0")}</text><line x1="48" y1="115" x2="335" y2="115" stroke="#10b981" stroke-width="2.8"/><text x="255" y="108" font-size="10.5" font-weight="700" fill="#10b981">${m("PED = ∞")}</text><path d="M 155 34 Q 185 150 335 170" fill="none" stroke="#6366f1" stroke-width="2.6"/><text x="235" y="154" font-size="10.5" font-weight="700" fill="#6366f1">${m("Unitary (-1)")}</text>`;
+        else if (st === "pes") b = `<line x1="48" y1="125" x2="255" y2="30" stroke="#10b981" stroke-width="2.6"/><text x="258" y="34" font-size="10.5" font-weight="700" fill="#10b981">${m("PES > 1")}</text><line x1="48" y1="190" x2="275" y2="55" stroke="#6366f1" stroke-width="3"/><text x="278" y="60" font-size="10.5" font-weight="700" fill="#6366f1">${m("PES = 1 (Origin)")}</text><line x1="135" y1="190" x2="310" y2="85" stroke="#f43f5e" stroke-width="2.6"/><text x="280" y="112" font-size="10.5" font-weight="700" fill="#f43f5e">${m("PES < 1")}</text>`;
+        else b = `<line x1="48" y1="34" x2="332" y2="190" stroke="#6366f1" stroke-width="3"/><circle cx="190" cy="112" r="5" fill="#f59e0b"/><text x="95" y="64" font-size="11" font-weight="700" fill="#10b981">${m("|PED| > 1 (Elastic)")}</text><text x="200" y="110" font-size="11" font-weight="800" fill="#f59e0b">${m("Midpoint: |PED|=1 (TR Max)")}</text><text x="230" y="164" font-size="11" font-weight="700" fill="#f43f5e">${m("|PED| < 1 (Inelastic)")}</text>`;
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Price","Quantity")}${b}</svg>`;
+      }
+
+      if (id === "surp") {
+        let b = "";
+        if (st === "sl") b = `<polygon points="48,42 48,92 146,92" fill="#10b981" fill-opacity=".28"/><polygon points="48,92 146,92 190,116 48,116" fill="#f43f5e" fill-opacity=".25"/><line x1="48" y1="42" x2="320" y2="184" stroke="#6366f1" stroke-width="2.5"/><line x1="48" y1="184" x2="320" y2="42" stroke="#64748b" stroke-width="2.2" stroke-dasharray="4,3"/><line x1="48" y1="142" x2="275" y2="24" stroke="#f43f5e" stroke-width="2.8"/><text x="60" y="76" font-size="10" font-weight="800" fill="#10b981">${m("New CS")}</text><text x="60" y="109" font-size="10" font-weight="800" fill="#f43f5e">${m("CS Lost")}</text>`;
+        else b = `<polygon points="48,42 48,116 190,116" fill="#10b981" fill-opacity=".24"/><polygon points="48,184 48,116 190,116" fill="#6366f1" fill-opacity=".24"/><line x1="48" y1="42" x2="320" y2="184" stroke="#6366f1" stroke-width="2.6"/><line x1="48" y1="184" x2="320" y2="42" stroke="#64748b" stroke-width="2.6"/><line x1="48" y1="116" x2="190" y2="116" stroke="currentColor" stroke-dasharray="3,3"/><line x1="190" y1="116" x2="190" y2="190" stroke="currentColor" stroke-dasharray="3,3"/><text x="66" y="94" font-size="11" font-weight="800" fill="#10b981">${m("Consumer Surplus")}</text><text x="66" y="150" font-size="11" font-weight="800" fill="#6366f1">${m("Producer Surplus")}</text>`;
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Price","Quantity")}${b}</svg>`;
+      }
+
+      if (id === "tax") {
+        let b = "";
+        if (st === "adv") b = `<line x1="58" y1="176" x2="310" y2="68" stroke="#64748b" stroke-width="2.4"/><text x="314" y="72" font-size="11" font-weight="700" fill="#64748b">S1</text><line x1="58" y1="160" x2="255" y2="24" stroke="#f43f5e" stroke-width="3"/><text x="258" y="30" font-size="11" font-weight="700" fill="#f43f5e">${m("S1 + Ad Valorem")}</text><line x1="58" y1="142" x2="285" y2="44" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3"/><text x="288" y="48" font-size="10" font-weight="700" fill="#6366f1">${m("Specific")}</text>`;
+        else if (st === "inel") b = `<rect x="48" y="64" width="128" height="44" fill="#f43f5e" fill-opacity=".28"/><rect x="48" y="108" width="128" height="14" fill="#6366f1" fill-opacity=".28"/><line x1="150" y1="28" x2="210" y2="186" stroke="currentColor" stroke-width="2.5"/><line x1="65" y1="176" x2="300" y2="66" stroke="#64748b" stroke-width="2.2"/><line x1="65" y1="118" x2="255" y2="28" stroke="#f43f5e" stroke-width="2.6"/><text x="64" y="90" font-size="10.5" font-weight="800" fill="#f43f5e">${m("Consumer Burden")}</text>`;
+        else b = `<rect x="48" y="82" width="136" height="28" fill="#f43f5e" fill-opacity=".25"/><rect x="48" y="110" width="136" height="24" fill="#6366f1" fill-opacity=".25"/><line x1="72" y1="36" x2="310" y2="178" stroke="currentColor" stroke-width="2.4"/><line x1="72" y1="178" x2="295" y2="48" stroke="#64748b" stroke-width="2.2"/><line x1="72" y1="126" x2="255" y2="22" stroke="#f43f5e" stroke-width="2.8"/><line x1="184" y1="82" x2="184" y2="190" stroke="currentColor" stroke-dasharray="3,3"/><text x="68" y="100" font-size="10" font-weight="800" fill="#f43f5e">${m("Consumer Tax")}</text><text x="68" y="126" font-size="10" font-weight="800" fill="#6366f1">${m("Producer Tax")}</text><text x="176" y="206" font-size="10" font-weight="700" fill="currentColor">${m("Q2")}</text>`;
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Price","Quantity")}${b}</svg>`;
+      }
+
+      if (id === "sub") {
+        let b = "";
+        if (st === "inel") b = `<rect x="48" y="96" width="134" height="14" fill="#6366f1" fill-opacity=".26"/><rect x="48" y="110" width="134" height="44" fill="#10b981" fill-opacity=".26"/><line x1="150" y1="28" x2="205" y2="186" stroke="currentColor" stroke-width="2.5"/><line x1="65" y1="146" x2="285" y2="42" stroke="#64748b" stroke-width="2.2"/><line x1="105" y1="184" x2="320" y2="82" stroke="#10b981" stroke-width="2.8"/><text x="64" y="138" font-size="10.5" font-weight="800" fill="#10b981">${m("Big Consumer Gain")}</text>`;
+        else b = `<rect x="48" y="78" width="166" height="28" fill="#6366f1" fill-opacity=".25"/><rect x="48" y="106" width="166" height="34" fill="#10b981" fill-opacity=".25"/><line x1="72" y1="34" x2="305" y2="176" stroke="currentColor" stroke-width="2.4"/><line x1="65" y1="162" x2="265" y2="42" stroke="#64748b" stroke-width="2.2"/><line x1="115" y1="186" x2="315" y2="66" stroke="#10b981" stroke-width="2.8"/><line x1="214" y1="78" x2="214" y2="190" stroke="currentColor" stroke-dasharray="3,3"/><text x="76" y="96" font-size="10" font-weight="800" fill="#6366f1">${m("Producer Gain")}</text><text x="76" y="128" font-size="10" font-weight="800" fill="#10b981">${m("Consumer Gain")}</text><text x="206" y="206" font-size="10" font-weight="700" fill="currentColor">${m("Q2")}</text>`;
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Price","Quantity")}${b}</svg>`;
+      }
+
+      if (id === "ext_np") {
+        const tx = st === "tax" ? `<line x1="65" y1="142" x2="285" y2="62" stroke="#10b981" stroke-width="2.6" stroke-dasharray="5,3"/><text x="288" y="65" font-size="10" font-weight="700" fill="#10b981">${m("MPC+Tax")}</text>` : "";
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Costs/Ben","Q")}<polygon points="175,104 232,68 232,138" fill="#f43f5e" fill-opacity=".28"/><line x1="70" y1="40" x2="305" y2="178" stroke="currentColor" stroke-width="2.3"/><text x="248" y="180" font-size="10" font-weight="700" fill="currentColor">${m("MPB=MSB")}</text><line x1="65" y1="180" x2="300" y2="118" stroke="#64748b" stroke-width="2.3"/><text x="303" y="122" font-size="10.5" font-weight="700" fill="#64748b">${m("MPC")}</text><line x1="65" y1="170" x2="275" y2="42" stroke="#f43f5e" stroke-width="2.8"/><text x="278" y="46" font-size="10.5" font-weight="700" fill="#f43f5e">${m("MSC")}</text>${tx}<line x1="175" y1="104" x2="175" y2="190" stroke="#6366f1" stroke-dasharray="3,3"/><line x1="232" y1="68" x2="232" y2="190" stroke="#f43f5e" stroke-dasharray="3,3"/><text x="162" y="206" font-size="10" font-weight="700" fill="#6366f1">${m("Qopt")}</text><text x="224" y="206" font-size="10" font-weight="700" fill="#f43f5e">${m("Qm")}</text><text x="200" y="109" font-size="10" font-weight="800" fill="#f43f5e">${m("WL")}</text></svg>`;
+      }
+
+      if (id === "ext_nc") {
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Costs/Ben","Q")}<polygon points="164,126 218,100 218,152" fill="#f43f5e" fill-opacity=".28"/><line x1="65" y1="174" x2="290" y2="66" stroke="#64748b" stroke-width="2.3"/><text x="293" y="70" font-size="10" font-weight="700" fill="#64748b">${m("MPC=MSC")}</text><line x1="96" y1="36" x2="308" y2="152" stroke="#64748b" stroke-width="2.3"/><text x="310" y="155" font-size="10.5" font-weight="700" fill="#64748b">${m("MPB")}</text><line x1="72" y1="72" x2="262" y2="182" stroke="#f43f5e" stroke-width="2.8"/><text x="265" y="182" font-size="10.5" font-weight="700" fill="#f43f5e">${m("MSB")}</text><line x1="164" y1="126" x2="164" y2="190" stroke="#f43f5e" stroke-dasharray="3,3"/><line x1="218" y1="100" x2="218" y2="190" stroke="#64748b" stroke-dasharray="3,3"/><text x="152" y="206" font-size="10" font-weight="700" fill="#f43f5e">${m("Qopt")}</text><text x="210" y="206" font-size="10" font-weight="700" fill="#64748b">${m("Qm")}</text><text x="194" y="132" font-size="10" font-weight="800" fill="#f43f5e">${m("WL")}</text></svg>`;
+      }
+
+      if (id === "ext_pc") {
+        const sb = st === "sub" ? `<line x1="95" y1="186" x2="310" y2="82" stroke="#6366f1" stroke-width="2.6" stroke-dasharray="5,3"/><text x="275" y="114" font-size="10" font-weight="700" fill="#6366f1">${m("MPC-Sub")}</text>` : "";
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Costs/Ben","Q")}<polygon points="164,128 164,74 218,100" fill="#10b981" fill-opacity=".28"/><line x1="65" y1="174" x2="290" y2="66" stroke="#64748b" stroke-width="2.3"/><text x="293" y="70" font-size="10" font-weight="700" fill="#64748b">${m("MPC=MSC")}</text><line x1="72" y1="72" x2="262" y2="182" stroke="#64748b" stroke-width="2.3"/><text x="265" y="182" font-size="10.5" font-weight="700" fill="#64748b">${m("MPB")}</text><line x1="96" y1="36" x2="308" y2="152" stroke="#10b981" stroke-width="2.8"/><text x="310" y="155" font-size="10.5" font-weight="700" fill="#10b981">${m("MSB")}</text>${sb}<line x1="164" y1="74" x2="164" y2="190" stroke="#64748b" stroke-dasharray="3,3"/><line x1="218" y1="100" x2="218" y2="190" stroke="#10b981" stroke-dasharray="3,3"/><text x="156" y="206" font-size="10" font-weight="700" fill="#64748b">${m("Qm")}</text><text x="206" y="206" font-size="10" font-weight="700" fill="#10b981">${m("Qopt")}</text><text x="172" y="106" font-size="10" font-weight="800" fill="#10b981">${m("WL")}</text></svg>`;
+      }
+
+      if (id === "ext_pp") {
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Costs/Ben","Q")}<polygon points="172,104 172,148 226,134" fill="#10b981" fill-opacity=".28"/><line x1="70" y1="40" x2="305" y2="178" stroke="currentColor" stroke-width="2.3"/><text x="250" y="180" font-size="10" font-weight="700" fill="currentColor">${m("MPB=MSB")}</text><line x1="65" y1="158" x2="275" y2="42" stroke="#64748b" stroke-width="2.3"/><text x="278" y="46" font-size="10.5" font-weight="700" fill="#64748b">${m("MPC")}</text><line x1="65" y1="184" x2="305" y2="96" stroke="#10b981" stroke-width="2.8"/><text x="308" y="100" font-size="10.5" font-weight="700" fill="#10b981">${m("MSC")}</text><line x1="172" y1="104" x2="172" y2="190" stroke="#64748b" stroke-dasharray="3,3"/><line x1="226" y1="134" x2="226" y2="190" stroke="#10b981" stroke-dasharray="3,3"/><text x="164" y="206" font-size="10" font-weight="700" fill="#64748b">${m("Qm")}</text><text x="216" y="206" font-size="10" font-weight="700" fill="#10b981">${m("Qopt")}</text><text x="180" y="132" font-size="10" font-weight="800" fill="#10b981">${m("WL")}</text></svg>`;
+      }
+
+      // pctrl: max / min price
+      if (st === "min" || st === "mup") {
+        const box = st === "min" ? `<rect x="128" y="68" width="118" height="122" fill="#f59e0b" fill-opacity=".24"/><text x="142" y="160" font-size="10.5" font-weight="800" fill="#d97706">${m("Govt Purchase")}</text>` : `<text x="132" y="60" font-size="10" font-weight="800" fill="#10b981">${m("No Govt Buying (MUP)")}</text>`;
+        return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Price","Quantity")}${box}<line x1="75" y1="36" x2="300" y2="176" stroke="#6366f1" stroke-width="2.5"/><line x1="75" y1="176" x2="300" y2="36" stroke="#64748b" stroke-width="2.5"/><line x1="48" y1="68" x2="325" y2="68" stroke="#f59e0b" stroke-width="2.6"/><text x="8" y="72" font-size="10" font-weight="700" fill="#f59e0b">${m("Pmin")}</text><line x1="128" y1="68" x2="128" y2="190" stroke="#f59e0b" stroke-dasharray="3,3"/><line x1="246" y1="68" x2="246" y2="190" stroke="#f59e0b" stroke-dasharray="3,3"/><text x="120" y="206" font-size="10" font-weight="700" fill="#f59e0b">${m("Qd")}</text><text x="238" y="206" font-size="10" font-weight="700" fill="#f59e0b">${m("Qs")}</text></svg>`;
+      }
+      return `<svg viewBox="0 0 390 218" class="esvg" style="color:var(--mut)">${ax("Price","Quantity")}<line x1="75" y1="36" x2="300" y2="176" stroke="#6366f1" stroke-width="2.5"/><line x1="75" y1="176" x2="300" y2="36" stroke="#64748b" stroke-width="2.5"/><line x1="48" y1="142" x2="325" y2="142" stroke="#f43f5e" stroke-width="2.6"/><text x="8" y="145" font-size="10" font-weight="700" fill="#f43f5e">${m("Pmax")}</text><line x1="128" y1="142" x2="128" y2="190" stroke="#f43f5e" stroke-dasharray="3,3"/><line x1="246" y1="142" x2="246" y2="190" stroke="#f43f5e" stroke-dasharray="3,3"/><text x="120" y="206" font-size="10" font-weight="700" fill="#f43f5e">${m("Qs")}</text><text x="238" y="206" font-size="10" font-weight="700" fill="#f43f5e">${m("Qd")}</text><text x="140" y="158" font-size="10" font-weight="800" fill="#f43f5e">${m("Excess Demand")}</text></svg>`;
+    }
+
+    // =========================================================================
+    // 3. FULL 100 UNIQUE A* MCQs (24 + 32 + 22 + 22 = 100, WITH 13 INLINE SVGs)
+    // [id, sec, spec, angle, q, [opts], ans, rationale, svgId?, svgSt?]
+    // =========================================================================
+    const RAW_MCQS = [
+      // --- 1.1 NATURE OF ECONOMICS (24) ---
+      ["q1","1.1","1.1.1","Concept & Precision","A model predicts a 10% petrol tax cuts car journeys by 4%. Implemented during a boom with rising real wages, journeys rise 2%. Why does this not automatically invalidate the model?",["The ceteris paribus condition did not hold","Petrol is proven to be a Giffen good","Economic models are strictly normative","Taxes never affect demand in the short run"],0,"Ceteris paribus ('all other things equal') was breached by rising real wages shifting demand outward simultaneously."],
+      ["q2","1.1","1.1.1","Concept & Precision","Why must economists rely on simplified theoretical models rather than controlled laboratory experiments for market-wide hypotheses?",["Human agents and real-world variables cannot be held constant in isolation","Economists lack historical statistical data","All economic relationships are subjective opinions","Lab experiments are banned in social sciences"],0,"Economics is a social science studying human behaviour in complex, interconnected systems where variables cannot be isolated in a lab."],
+      ["q3","1.1","1.1.1","A* Evaluation","A model assuming perfect rationality fails to predict why households stay on costly default energy tariffs. What is the strongest A* methodological evaluation?",["Relaxing the simplifying assumption of perfect rationality/information improves predictive power","Economics should abandon mathematical models","Ceteris paribus proves households prefer higher bills","Positive economics cannot apply to energy"],0,"Models are deliberate abstractions; when data diverges systematically, economists refine assumptions (e.g., adding behavioural inertia)."],
+      ["q4","1.1","1.1.2","Concept & Precision","Which of the following is strictly a positive economic statement?",["Raising the minimum wage eliminates all UK poverty within two years","The government ought to raise the minimum wage for fairness","Low-paid workers deserve a larger share of national income","Reducing inequality should be the Treasury's top priority"],0,"Examiner trap: a positive statement does NOT have to be true—it simply must be objective and testable/falsifiable against evidence."],
+      ["q5","1.1","1.1.2","Application & Policy","Two economists agree a 15% fuel duty cuts emissions 4% and lowers rural commuter real incomes 2%, yet give opposite policy advice. Why?",["Opposing value judgements regarding environmental gains versus income equity","Disagreement over positive elasticity data","Failure to apply ceteris paribus","Confusion between micro and macro definitions"],0,"Policy advice is normative because it depends on value judgements—how much weight to place on climate goals versus rural equity."],
+      ["q6","1.1","1.1.2","A* Evaluation","A headline reads: 'Water firms earned excessive profits of £1.4bn while sewage spills rose 20%.' Why is this NOT purely positive?",["'Excessive' embeds a subjective value judgement that cannot be empirically proven","Profit figures cannot be verified against accounts","Percentage spill changes are normative","Newspaper headlines are always normative"],0,"While £1.4bn and 20% are testable facts, 'excessive' introduces an untestable value judgement."],
+      ["q7","1.1","1.1.3","Quantitative","A council has £12m for ONE of three mutually exclusive projects: flood barrier (£18m value), bus lane (£15m), or sports centre (£14m). If it builds the flood barrier, what is the opportunity cost?",["The £15m social value of the bus lane","The £29m combined value of bus lane and sports centre","The £12m monetary cost of the flood barrier","The £3m net gain over the bus lane"],0,"Opportunity cost is strictly the value of the NEXT BEST alternative forgone—never the sum of all forgone options."],
+      ["q8","1.1","1.1.3","Concept & Precision","Which pairing accurately distinguishes a free good from an economic good, alongside the exact factor rewards for land, labour, capital, and enterprise?",["Sunlight is a free good; rewards are rent, wages, interest, and profit","NHS care is a free good; rewards are rent, wages, profit, and interest","Tap water is a free good; rewards are profit, wages, interest, and rent","State schooling is a free good; rewards are interest, wages, rent, and profit"],0,"Free goods have zero opportunity cost (sunlight). 'Free at point of use' (NHS) uses scarce resources (economic good). Land=rent, Labour=wages, Capital=interest, Enterprise=profit."],
+      ["q9","1.1","1.1.3","Application & Policy","Commercial fleets harvest North Sea cod faster than the stock's biological reproduction rate. How is this classified?",["A renewable resource being depleted unsustainably","A non-renewable resource reaching exhaustion","A free good with zero opportunity cost","A capital good suffering normal depreciation"],0,"Fish stocks are naturally renewable, but when extraction exceeds regeneration, they are exploited unsustainably."],
+      ["q10","1.1","1.1.3","Application & Policy","A government funds £5bn of extra NHS spending without raising taxes or borrowing by cutting the roads budget by £5bn. What is the opportunity cost?",["The forgone benefits of the cancelled road upgrades","Zero, because total government spending did not rise","Zero, because NHS care is free at the point of use","Opportunity cost only applies to private firms"],0,"Governments face scarcity; reallocating £5bn to healthcare directly sacrifices the next best public use (road upgrades)."],
+      ["q11","1.1","1.1.4","Quantitative","On a PPF, moving from B (120 capital, 440 consumer) to C (140 capital, 340 consumer) gives what marginal opportunity cost per additional capital good?",["5 consumer goods","3 consumer goods","100 consumer goods","20 consumer goods"],0,"&Delta;Capital = +20, &Delta;Consumer = &minus;100. Marginal opportunity cost = 100 &divide; 20 = 5 consumer goods."],
+      ["q12","1.1","1.1.4","Diagram Mechanics","What unrealistic assumption does a straight-line (linear) PPF (shown above) imply about an economy's factors of production?",["Factors are perfectly substitutable across both goods (constant opportunity cost)","The economy has high structural unemployment","Opportunity cost increases as output shifts","Economic growth is impossible"],0,"A straight line has a constant gradient (constant opportunity cost), requiring factors to be equally suited to both goods.","ppf","lin"],
+      ["q13","1.1","1.1.4","Diagram Mechanics","Point A lies inside the PPF above, Point B lies on the PPF, and Point C lies outside. Which statement is strictly accurate?",["Point B is productively efficient, but not necessarily allocatively efficient","Every point on the PPF is both productively and allocatively efficient","Point A is allocatively efficient","Point C is productively efficient"],0,"All points on the PPF are productively efficient; only the specific point matching society's preferences is allocatively efficient.","ppf","base"],
+      ["q14","1.1","1.1.4","Diagram Mechanics","A country with 9% unemployment introduces an AI tool used exclusively in healthcare while unemployment falls to 4%. How is this shown on the PPF above?",["Pivotal outward shift on one axis (PPF1 to PPF2) with a move from A to B","Parallel outward shift of the entire PPF","Pivotal shift on the capital axis only","Movement along PPF1"],0,"Sector-specific tech pivots the PPF outward ONLY on one axis; falling unemployment moves the operating point closer to the frontier (A &rarr; B).","ppf","piv"],
+      ["q15","1.1","1.1.4","Application & Policy","Economy X allocates 45% of resources to capital goods (exceeding depreciation); Economy Y allocates 10% (below depreciation). How do their PPFs evolve, and what is X's short-run trade-off?",["X shifts outward, Y shifts inward; X faces lower current living standards","Both shift outward; X enjoys higher current consumption","X shifts inward; Y stays unchanged","Neither shifts because both are productively efficient"],0,"Positive net investment expands X's capital stock (outward shift) at the short-run cost of fewer consumer goods. Y's capital stock shrinks (inward shift)."],
+      ["q16","1.1","1.1.5","Application & Policy","A factory divides assembly into 40 repetitive micro-tasks. Output surges initially, but unit costs rise after six months. Why?",["High absenteeism, worker turnover, and bottleneck stoppages","Collapse in double coincidence of wants","Workers gaining too many transferable skills","Elimination of bulk-buying economies"],0,"Extreme division of labour breeds monotony, absenteeism, recruitment/training turnover costs, and production-line bottlenecks."],
+      ["q17","1.1","1.1.5","Application & Policy","A small nation specialises almost exclusively in mining and exporting cobalt. What is a primary macroeconomic risk?",["Severe vulnerability to falling global cobalt prices or resource exhaustion","Inability to use money domestically","Elimination of comparative advantage","Guaranteed hyperinflation"],0,"Over-specialisation in a single primary commodity exposes an economy to price volatility, demand shocks, and non-renewable depletion."],
+      ["q18","1.1","1.1.5","Concept & Precision","Which function of money eliminates barter's 'double coincidence of wants', and which allows buyers to compare relative worth?",["Medium of exchange; measure of value","Store of value; method of deferred payment","Method of deferred payment; medium of exchange","Measure of value; store of value"],0,"Medium of exchange is universally accepted (solving barter); measure of value (unit of account) expresses relative worth in one standard."],
+      ["q19","1.1","1.1.5","Application & Policy","During hyperinflation, shops price in USD, refuse 3-month credit in local currency, and households spend local cash immediately. Which two functions of domestic money broke down most severely?",["Store of value and method of deferred payment","Medium of exchange and division of labour","Allocative efficiency and productive efficiency","Opportunity cost and ceteris paribus"],0,"Rapidly falling purchasing power destroys store of value (holding cash loses wealth) and method of deferred payment (creditors refuse future local repayment)."],
+      ["q20","1.1","1.1.5","A* Evaluation","Adam Smith noted 'the division of labour is limited by the extent of the market.' In which business is extreme division of labour LEAST likely to cut unit costs?",["A small rural tailor making one-off bespoke wedding suits","A global smartphone factory making 50m identical units","A high-volume city fast-food chain","An automated car assembly plant"],0,"Division of labour requires a large market for standardised output; bespoke artisan craft is far more efficient with multi-skilled workers."],
+      ["q21","1.1","1.1.6","Concept & Precision","In Adam Smith's free market analysis, how does the 'invisible hand' work, and what major drawback remains?",["Self-interested price signals guide resources to consumer wants; high income inequality and market failures can emerge","Altruistic firms ignore profit; chronic shortages emerge","Central planners set clearing prices; unemployment rises","The invisible hand eliminates all externalities automatically"],0,"Smith showed competition channels self-interest via prices to satisfy wants, yet free markets still suffer inequality and market failures."],
+      ["q22","1.1","1.1.6","Concept & Precision","Which fundamental argument did Friedrich Hayek advance against command economies?",["Central planners cannot aggregate dispersed local knowledge without market prices","Command economies generate excessive private monopoly profits","Free markets require abolishing private property","Command economies always pay higher real wages"],0,"Hayek's 'knowledge problem': local information is dispersed across millions of agents and transmitted via prices, making central planning inefficient."],
+      ["q23","1.1","1.1.6","Concept & Precision","How does Karl Marx's critique of capitalism contrast with the rationale for a modern mixed economy?",["Marx argued capitalism inherently exploits labour via surplus value; mixed economies retain markets while using the state to correct failures and redistribute","Marx advocated laissez-faire; mixed economies abolish private property","Marx praised price signals; mixed economies ban private profit","Both reject the use of money"],0,"Marx saw capitalism as inherently exploitative and unstable; mixed economies harness market efficiency while using state intervention to curb failures."],
+      ["q24","1.1","1.1.6","A* Evaluation","What is a theoretical advantage of a command economy, and what is the state's primary role in a mixed economy?",["Command economies can prioritise full employment and basic needs; in a mixed economy the state corrects market failures, provides public goods, and enforces property rights","Command economies maximise consumer choice; in a mixed economy the state sets all retail prices","Command economies eliminate government failure; in a mixed economy the state owns all firms","Command economies maximise allocative efficiency; in a mixed economy profit is banned"],0,"Balanced A* evaluation: command economies can mobilise resources for basic needs/low inequality (despite shortages/poor quality); mixed economies use targeted state intervention."],
+
+      // --- 1.2 HOW MARKETS WORK (32) ---
+      ["q25","1.2","1.2.1","Concept & Precision","Under neoclassical rational decision-making assumptions, what are the primary objectives of consumers, firms, and governments respectively?",["Maximising utility; maximising profit; maximising social welfare","Maximising revenue; maximising market share; maximising tax receipts","Minimising spending; maximising output; minimising debt","Maximising savings; minimising wages; maximising GDP"],0,"Edexcel 1.2.1: rational consumers maximise utility, firms maximise profit, and governments maximise social welfare."],
+      ["q26","1.2","1.2.1","A* Evaluation","Why might the neoclassical assumption that all firms strictly maximise profit and consumers strictly maximise utility be criticised?",["Agents face bounded rationality, imperfect information, and alternative goals like satisficing or ESG missions","Profit maximisation is illegal in mixed economies","Consumers prefer lower utility when prices fall","Firms never respond to marginal costs"],0,"Real agents operate under bounded rationality (limited time, data, computation), leading to satisficing, habits, or non-profit goals."],
+      ["q27","1.2","1.2.2","Concept & Precision","How does diminishing marginal utility explain the downward slope of a consumer's demand curve?",["Willingness to pay falls for each extra unit as marginal utility declines","Total utility is always negative after the first unit","Consumers only buy when price exceeds marginal utility","It causes the supply curve to slope downward"],0,"Because each extra unit yields less additional satisfaction (MU falls), a rational consumer only buys more units if price falls."],
+      ["q28","1.2","1.2.2","Diagram Mechanics","A coffee chain cuts latte prices from £3.80 to £3.20 while incomes and tea prices stay constant. How is this strictly shown on the latte demand diagram?",["A downward movement along the existing demand curve (an extension in Qd)","A rightward shift of the entire demand curve","A leftward shift of the supply curve","An upward movement along the demand curve (contraction)"],0,"A change in the good's OWN price NEVER shifts demand—it causes a movement along the curve (extension when P falls)."],
+      ["q29","1.2","1.2.2","Concept & Precision","Rising EV sales boost demand for cobalt in batteries, while milk is demanded both to drink and to make cheese. How are cobalt and milk demands classified?",["Derived demand; composite demand","Joint demand; competitive demand","Composite demand; derived demand","Competitive demand; joint demand"],0,"Cobalt is demanded as an input for EVs (derived demand); milk has multiple distinct uses (composite demand)."],
+      ["q30","1.2","1.2.3","Quantitative","Peak rail fares rise from £40 to £48, cutting daily sales from 5,000 to 4,400. What is PED and the change in daily total revenue?",["PED = -0.6; TR rises by £11,200","PED = -1.67; TR falls by £11,200","PED = -0.6; TR falls by £24,000","PED = -1.2; TR rises by £11,200"],0,"%&Delta;P = +20%, %&Delta;Q = &minus;12% &rarr; PED = &minus;0.6. Old TR = £200,000; New TR = £48 &times; 4,400 = £211,200 (+£11,200)."],
+      ["q31","1.2","1.2.3","Quantitative","A streaming firm sells 1,000 plans at £20 each where PED = -2.0. If it cuts price by 10%, what is its new total revenue?",["£21,600","£24,000","£18,000","£20,000"],0,"New P = £18. %&Delta;Q = (&minus;2.0)(&minus;10%) = +20% &rarr; New Q = 1,200. New TR = £18 &times; 1,200 = £21,600."],
+      ["q32","1.2","1.2.3","Diagram Mechanics","Along the straight-line downward-sloping demand curve shown above, how does PED vary from top to bottom?",["Elastic above the midpoint, unitary (-1) at the midpoint where TR is maximised, inelastic below","Constant everywhere because slope is constant","Inelastic at high prices and elastic at low prices","Zero at the price intercept and infinite at the quantity intercept"],0,"Slope &ne; elasticity! High P/Q at the top makes demand elastic; midpoint is unitary (TR max); low P/Q at the bottom is inelastic.","ped","lin"],
+      ["q33","1.2","1.2.3","Concept & Precision","Which combination makes demand most price inelastic in the short run?",["Habitual consumption, few close substitutes, and a tiny proportion of income","Many close substitutes, luxury status, and large proportion of income","Long time period, abundant alternatives, non-essential use","Zero brand loyalty and high price relative to income"],0,"SPLAT: few Substitutes, tiny Proportion of income, addictive/necessity, and short Time period create inelastic demand."],
+      ["q34","1.2","1.2.3","Quantitative","Economy coffee has YED = -1.5 and XED with branded tea = +0.5. If real incomes fall 4% and tea price rises 10%, what is the approximate combined % change in coffee demand?",["+11%","-1%","+1%","-11%"],0,"Income effect: (&minus;1.5)(&minus;4%) = +6%. Cross-price effect: (+0.5)(+10%) = +5%. Total = +11%."],
+      ["q35","1.2","1.2.3","Application & Policy","Organic steak (YED = +1.8), standard bread (YED = +0.2), and value beans (YED = -0.9). During a recession with falling real incomes, how do sales respond?",["Organic steak falls sharply; bread falls slightly; value beans rise","All three fall by the same percentage","Organic steak rises; value beans fall","Value beans fall; steak and bread rise"],0,"Luxury (YED &gt; 1) drops sharply; necessity (0 &lt; YED &lt; 1) drops slightly; inferior good (YED &lt; 0) rises in recessions."],
+      ["q36","1.2","1.2.3","Quantitative","XED between Brand A's coffee pods and Brand B's pods is +2.4. If Brand B cuts pod prices by 5%, what happens to Brand A's pod sales?",["Close substitutes; Brand A's sales fall by 12%","Complements; Brand A's sales rise by 12%","Weak substitutes; sales fall by 2.4%","Sales are unaffected"],0,"Positive XED (+2.4) = close substitutes. %&Delta;Q = (+2.4)(&minus;5%) = &minus;12%."],
+      ["q37","1.2","1.2.4","Diagram Mechanics","Higher beef demand expands cattle herds, automatically increasing raw leather hides at every price. How is this modelled in the leather market?",["Rightward shift of the leather supply curve due to joint supply","Upward movement along leather supply","Leftward shift of leather demand","Leftward shift of leather supply"],0,"Beef and leather are in joint supply; higher beef output increases leather supply at every leather price (rightward shift)."],
+      ["q38","1.2","1.2.4","Diagram Mechanics","Which of the following causes a leftward shift of the supply curve for bakery bread rather than a movement along it?",["A 30% surge in wholesale flour and commercial electricity costs","A fall in the retail market price of bread","A rise in consumer incomes","A supermarket cutting bread prices to clear stock"],0,"Non-price determinants (input costs, tech, indirect taxes, subsidies, weather) SHIFT supply. Own-price changes cause movements along."],
+      ["q39","1.2","1.2.5","Quantitative","Lithium price rises from £12,000 to £15,000/t, while 3-month mine output rises from 400t to 420t. What is short-run PES?",["+0.2, price inelastic","+5.0, price elastic","+0.8, price inelastic","-0.2, price inelastic"],0,"%&Delta;P = +25%, %&Delta;Q = +5% &rarr; PES = +5% &divide; +25% = +0.2 (price inelastic)."],
+      ["q40","1.2","1.2.5","Diagram Mechanics","Three straight-line supply curves are shown above. Which curve has unitary PES (+1) at every single point?",["The curve passing through the origin (0,0), regardless of steepness","The curve cutting the positive P-axis","The curve cutting the positive Q-axis","All three because they are straight lines"],0,"ANY linear supply curve through the origin has PES = +1 everywhere. Cutting P-axis = elastic (&gt;1); cutting Q-axis = inelastic (&lt;1).","ped","pes"],
+      ["q41","1.2","1.2.5","Concept & Precision","Why are freshly harvested avocados much more supply-inelastic (lower PES) than mass-produced bottled water?",["Avocados have long biological growing lags and cannot be stockpiled","Avocados have fewer close substitutes for consumers","Bottled water firms have zero spare capacity","Avocados are an inferior good"],0,"PES determinants are strictly supply-side: production lags, perishability/stockpiling, spare capacity, and factor mobility."],
+      ["q42","1.2","1.2.5","Concept & Precision","What strictly distinguishes the 'short run' from the 'long run' in supply theory, and how does this affect PES?",["At least one factor is fixed in the short run; PES becomes more elastic in the long run","Short run is always under 1 year; PES becomes more inelastic in the long run","All factors are variable in the short run; PES is always unitary","Firms cannot change output in the short run"],0,"Never define short run as a calendar length! Short run = at least one fixed factor; long run = all factors variable, so PES is more elastic."],
+      ["q43","1.2","1.2.6","Diagram Mechanics","A venue sets tickets above equilibrium, leaving 1,500 unsold seats (excess supply, shown above). How does a free market restore equilibrium?",["Price falls, causing a contraction in Qs and an extension in Qd","Demand shifts right and supply shifts left","Price falls, causing an extension in Qs and contraction in Qd","Price rises to recover lost revenue"],0,"Excess supply pushes price down, causing MOVEMENTS ALONG existing curves: Qs contracts and Qd extends until Qd = Qs.","ds","ex"],
+      ["q44","1.2","1.2.6","Diagram Mechanics","Extreme weather destroys 25% of cocoa harvests at the same time rising incomes boost chocolate demand. What is the unambiguous equilibrium outcome?",["Equilibrium price rises; equilibrium quantity is indeterminate","Equilibrium quantity rises; price is indeterminate","Both P and Q unambiguously rise","Both P and Q unambiguously fall"],0,"Supply shifts left (+P, &minus;Q) and demand shifts right (+P, +Q). Price unambiguously rises; net Q depends on shift magnitudes."],
+      ["q45","1.2","1.2.6","Diagram Mechanics","At £15 in a graphics-card market, Qd = 9,000 and Qs = 5,000. How does the free market eliminate this disequilibrium?",["Excess demand of 4,000 bids price up, extending Qs and contracting Qd until clearing","Excess supply of 4,000 pushes price down","Firms permanently shift supply leftward","Price stays at £15"],0,"Qd &gt; Qs = excess demand (shortage of 4,000). Buyers bid prices up; Qs extends and Qd contracts until Qd = Qs."],
+      ["q46","1.2","1.2.7","Application & Policy","Drought halves olive oil output, pushing prices up 70% so price-sensitive buyers switch away. Which two price mechanism functions are shown?",["Signalling and rationing functions","Incentive and redistributive functions","Buffer-stock and regulatory functions","Allocative and normative functions"],0,"Higher price SIGNALS scarcity and RATIONS limited olive oil strictly to buyers willing and able to pay."],
+      ["q47","1.2","1.2.7","Application & Policy","Higher electric heat-pump prices prompt plumbing firms to retrain engineers away from gas boilers into heat-pump fitting. Which function of the price mechanism is shown?",["The incentive function","The rationing function","The regressive function","The store-of-value function"],0,"Higher prices raise potential profit margins, creating an INCENTIVE for producers to reallocate factors of production into the market."],
+      ["q48","1.2","1.2.8","Quantitative","A linear demand curve hits the P-axis at £50. Equilibrium moves from (£20, 300) to (£30, 200) after an inward supply shift (shown above). By how much does consumer surplus decrease?",["£2,500","£2,000","£4,500","£3,000"],0,"Initial CS = &frac12;(30)(300) = £4,500. New CS = &frac12;(20)(200) = £2,000. Decrease = £2,500.","surp","sl"],
+      ["q49","1.2","1.2.8","Quantitative","A linear supply curve hits the P-axis at £10. Equilibrium moves from (£30, 400) to (£40, 600) after an outward demand shift. By how much does producer surplus increase?",["£5,000","£9,000","£4,000","£6,000"],0,"Initial PS = &frac12;(20)(400) = £4,000. New PS = &frac12;(30)(600) = £9,000. Increase = £5,000."],
+      ["q50","1.2","1.2.8","A* Evaluation","A battery breakthrough shifts e-bike supply rightward. How does this affect consumer surplus, and when do consumers get the biggest price drop?",["Consumer surplus rises; when demand is price inelastic","Consumer surplus falls; when demand is elastic","Consumer surplus rises; when demand is perfectly elastic","Consumer surplus is unchanged"],0,"Outward supply shift lowers P and raises Q (CS rises). Along a steep (inelastic) demand curve, price falls much further."],
+      ["q51","1.2","1.2.9","Diagram Mechanics","A government replaces a specific unit duty with a 20% ad valorem tax (shown above). How does the ad valorem tax alter supply?",["Pivotal upward/leftward divergence because the absolute £ tax grows as price rises","Parallel upward/leftward shift with constant vertical distance","Parallel rightward shift of demand","Pivotal downward/rightward shift of supply"],0,"Specific taxes shift supply in parallel; ad valorem (%) taxes grow in £ terms at higher prices, pivoting supply upward.","tax","adv"],
+      ["q52","1.2","1.2.9","Quantitative","Soft drinks clear at £2.00 and 5,000/day. A £0.60 specific tax raises consumer price to £2.40 and cuts sales to 4,000/day. What are consumer and producer tax incidences?",["£1,600 and £800","£2,400 and £600","£2,000 and £1,000","£800 and £1,600"],0,"Consumer pays +£0.40 &times; 4,000 = £1,600. Producer keeps £1.80 (&minus;£0.20) &times; 4,000 = £800."],
+      ["q53","1.2","1.2.9","Application & Policy","An identical specific tax is placed on petrol (inelastic D, elastic S) and restaurant meals (elastic D, inelastic S). How does incidence differ?",["Consumers bear most of the petrol tax; producers bear most of the restaurant tax","Producers bear most of the petrol tax; consumers bear most of the restaurant tax","Split 50/50 in both markets","Producers bear 100% in all markets"],0,"Golden rule: the more INELASTIC side of the market bears the larger share of a tax."],
+      ["q54","1.2","1.2.9","Quantitative","As shown above, solar panels clear at £20 and 1,000 units before subsidy. A £6/unit subsidy expands output to 1,200 and cuts consumer price to £16. What is total govt cost and producer capture?",["£7,200 expenditure; £2,400 captured by producers","£6,000 expenditure; £4,800 captured by producers","£7,200 expenditure; £4,800 captured by producers","£4,800 expenditure; £2,400 captured by producers"],0,"Total cost = £6 &times; 1,200 = £7,200. Producers receive £16 + £6 = £22 (+£2 above £20), capturing £2 &times; 1,200 = £2,400.","sub","base"],
+      ["q55","1.2","1.2.10","Application & Policy","Amateur investors borrow heavily to buy overpriced flats solely because friends and social media feeds are buying, ignoring collapsed rental yields. Which 1.2.10 concept explains this?",["Influence of other people's behaviour (herding)","Perfect rational utility maximisation","Diminishing marginal utility","Moral hazard"],0,"Edexcel 1.2.10: influence of other people's behaviour (herding/social norms) overrides independent rational calculation."],
+      ["q56","1.2","1.2.10","Application & Policy","Switching pensions to automatic enrolment jumped participation from 47% to 88%, while 65% of households auto-renew complex tiered broadband tariffs. Which two 1.2.10 concepts explain this?",["Habitual behaviour (inertia/defaults) and consumer weakness at computation","Perfect competition and diminishing marginal utility","Adverse selection and regulatory capture","Free riding and positive externalities"],0,"Habitual behaviour/inertia keeps consumers on defaults; weakness at computation prevents accurate comparison of complex multi-part tariffs."],
+
+      // --- 1.3 MARKET FAILURE (22) ---
+      ["q57","1.3","1.3.1","Concept & Precision","When does market failure occur, and what are the three primary sources analysed in Edexcel Theme 1.3?",["When the price mechanism leads to a net welfare loss; externalities, public goods, and information gaps","When prices rise; inflation, unemployment, and deficits","When firms earn normal profit; monopolies and tariffs","When households save too much; recession and deflation"],0,"Market failure = misallocation of resources by the price mechanism causing a net welfare loss (allocative inefficiency)."],
+      ["q58","1.3","1.3.1","Concept & Precision","A coastal town suffers cement-factory air pollution while having zero privately funded flood-warning sirens. How are these two failures classified?",["Partial market failure; complete market failure","Complete market failure; partial market failure","Both are complete market failures","Both are government failures"],0,"Partial = market exists but at wrong Q/P (cement). Complete = missing market, zero private provision (flood sirens)."],
+      ["q59","1.3","1.3.2","Quantitative","A commuter pays £12 for petrol (private benefit £18) but imposes £5 of exhaust pollution/congestion on pedestrians. What are MPC, MEC, and MSC?",["MPC = £12, MEC = £5, MSC = £17","MPC = £18, MEC = £5, MSC = £23","MPC = £12, MEC = £18, MSC = £30","MPC = £5, MEC = £12, MSC = £17"],0,"MSC = MPC + MEC = £12 + £5 = £17. (£18 is MPB)."],
+      ["q60","1.3","1.3.2","Diagram Mechanics","In a market with negative production externalities where each extra unit causes worse respiratory harm, how is this shown above?",["MSC lies above MPC and diverges further as output rises, with welfare loss pointing to Qopt","MSC lies below MPC and converges","MSB lies below MPB while MSC = MPC","MSC is parallel above MPC"],0,"Rising MEC makes MSC diverge upward from MPC. The welfare loss triangle lies between Qopt and Qm and points to Qopt.","ext_np","mf"],
+      ["q61","1.3","1.3.2","Quantitative","Negative production externality: Qm = 500t at Pm = £80, Qopt = 350t at Popt = £95, linear curves (MPB = MSB), and MEC at Qm = £30/t. What is the welfare loss?",["£2,250","£4,500","£1,125","£7,500"],0,"WL = &frac12; &times; (500 &minus; 350) &times; £30 = £2,250. Trap: never use (Popt &minus; Pm = £15) as height!"],
+      ["q62","1.3","1.3.2","Diagram Mechanics","On the positive consumption externality diagram above (e.g. flu vaccinations where MSB > MPB, MSC = MPC), why does the welfare loss triangle lie between Qm and Qopt?",["Units between Qm and Qopt have MSB > MSC but go unconsumed","Units between Qm and Qopt have MSC > MSB and are over-consumed","Consumers pay more than MSB at Qopt","Producers earn negative surplus below Qm"],0,"Society forfeits potential net welfare gains on unconsumed units where MSB exceeds MSC.","ext_pc","mf"],
+      ["q63","1.3","1.3.2","Quantitative","Positive consumption externality (linear, MPC = MSC): Qm = 200 courses at £300, Qopt = 320 courses at £360, MEB at Qm = £100. What is the welfare loss?",["£6,000","£12,000","£3,600","£10,000"],0,"WL = &frac12; &times; (320 &minus; 200) &times; £100 = £6,000."],
+      ["q64","1.3","1.3.2","Diagram Mechanics","Excessive alcohol consumption generates late-night policing and NHS A&E costs (MPC = MSC). How is this depicted above?",["MSB lies below MPB; free-market output Qm exceeds Qopt","MSB lies above MPB; Qm is below Qopt","MSC lies above MPC; Qm is below Qopt","MSC lies below MPC; Qm exceeds Qopt"],0,"Negative externalities of consumption lower MSB below MPB, causing over-consumption (Qm &gt; Qopt).","ext_nc","mf"],
+      ["q65","1.3","1.3.2","Diagram Mechanics","An engineering firm funds apprenticeships; trained staff later move to rival firms, raising regional productivity without rivals paying. Assuming MPB = MSB, how is this modelled above?",["MSC lies below MPC, causing underproduction relative to Qopt","MSC lies above MPC, causing overproduction","MSB lies below MPB","No market failure exists"],0,"Positive externality of PRODUCTION lowers net social cost below private cost (MSC &lt; MPC), causing underproduction (Qm &lt; Qopt).","ext_pp","mf"],
+      ["q66","1.3","1.3.2","A* Evaluation","Why does standard marginal externality analysis usually reject banning a polluting industry completely (zero output) as the social optimum?",["Initial units of output often generate MSB exceeding MSC, so Qopt > 0","Banning production shifts the PPF outward","Externalities vanish at low output","Zero output maximises producer surplus"],0,"Optimal pollution is rarely zero: producing up to MSB = MSC yields positive net social welfare."],
+      ["q67","1.3","1.3.2","Concept & Precision","Why do negative externalities like river pollution persist in unregulated free markets even when social damage exceeds factory profits?",["Missing or ill-defined property rights prevent affected third parties from charging polluters","Factories cannot calculate private costs","Rivers are excludable private goods","Demand is perfectly elastic"],0,"Without property rights over clean air/water, polluters face a zero price for dumping waste."],
+      ["q68","1.3","1.3.2","A* Evaluation","Why is it exceptionally difficult for policymakers to eliminate externality welfare losses completely in practice?",["External costs/benefits are hard to value accurately in £ terms and often spill across borders and future generations","Externality diagrams only apply to perfectly inelastic supply","Firms voluntarily internalise all external costs","Positive externalities never cause welfare loss"],0,"Putting an exact £ figure on CO<sub>2</sub> or future health damage is highly uncertain, risking over- or under-intervention."],
+      ["q69","1.3","1.3.3","Concept & Precision","Why does a coastal lighthouse beam satisfy both strict criteria of a pure public good?",["One ship viewing it does not diminish it for others (non-rivalry), and non-payers cannot be blocked (non-excludability)","It is funded by the government","It creates positive externalities and is rivalrous in storms","Only domestic ships may view it"],0,"Pure public goods require BOTH non-rivalry and non-excludability. State funding does NOT define a public good."],
+      ["q70","1.3","1.3.3","Concept & Precision","A toll-free urban motorway is empty at 3:00 a.m. but gridlocked at 8:00 a.m. How is it classified during rush hour?",["A quasi-public good exhibiting rivalry and non-excludability","A pure public good","A pure private good","A free good"],0,"Congestion makes road space rivalrous at 8:00 a.m. while remaining non-excludable (no tolls)—a quasi-public good."],
+      ["q71","1.3","1.3.3","Application & Policy","Every villager values a £100k sea wall collectively at £250k, yet no private firm will build it. Which mechanism directly causes this missing market?",["The free-rider problem arising from non-excludability","Adverse selection from asymmetric information","Diminishing marginal utility","Excessive administrative costs"],0,"Because non-payers cannot be excluded, rational agents wait for others to pay (free riding), preventing private revenue."],
+      ["q72","1.3","1.3.3","A* Evaluation","Why does the valuation problem make it difficult even for governments to provide the socially optimal quantity of a pure public good?",["Without market prices, citizens may strategically under- or over-report willingness to pay, obscuring true MSB","Pure public goods have zero MSC","Governments cannot tax for defence","Free riding vanishes in surveys"],0,"Without price signals, governments struggle to measure true MSB, risking under- or over-provision."],
+      ["q73","1.3","1.3.3","A* Evaluation","How did encrypted subscription streaming platforms transform television broadcasting from a historical pure public good?",["Technology enabled firms to block non-payers (excludability) and eliminate free riding","Streaming made TV rivalrous","Streaming turned TV into a demerit good","Taxation forced households to subscribe"],0,"Technological innovation (encryption, paywalls, electronic tolls) can convert non-excludable goods into excludable ones."],
+      ["q74","1.3","1.3.4","Concept & Precision","Young workers under-save despite transparent pension fee sheets, whereas a used-car dealer hides a known gearbox fault. How do these differ?",["Pension case is symmetric imperfect information; hidden gearbox fault is asymmetric information","Both are asymmetric information","Pension case is moral hazard; gearbox fault is symmetric","Neither causes market failure"],0,"Symmetric = both sides share the same (imperfect) info. Asymmetric = one party holds superior info and exploits it."],
+      ["q75","1.3","1.3.4","Application & Policy","In private health insurance, insurers cannot verify hidden pre-existing conditions, so they raise premiums; healthy buyers exit, pushing premiums higher. What is this?",["Asymmetric information causing adverse selection","Moral hazard causing over-consumption","Complete market failure from non-rivalry","Positive externality of consumption"],0,"Pre-contractual hidden information causes adverse selection—high-risk buyers drive out low-risk buyers."],
+      ["q76","1.3","1.3.4","Application & Policy","In Akerlof's 'Market for Lemons', used-car buyers cannot spot hidden defects, so they offer low average prices and reliable-car owners refuse to sell. What is the result?",["Adverse selection causing contraction or collapse of the market for reliable used cars","Moral hazard causing oversupply of reliable cars","Positive externality raising car prices","Elimination of new-car surplus"],0,"Pre-contractual asymmetric information drives high-quality goods out of the market, shrinking mutually beneficial trade."],
+      ["q77","1.3","1.3.4","Concept & Precision","After buying zero-excess bike theft insurance, a cyclist stops locking their bike outside stations, raising theft risk. What is this?",["Moral hazard","Adverse selection","Free-rider problem","Regulatory capture"],0,"Moral hazard occurs AFTER a contract is agreed: insured parties take greater risks because they don't bear the full cost."],
+      ["q78","1.3","1.3.4","Application & Policy","How do information gaps cause allocative inefficiency in ultra-processed foods and higher education respectively?",["Consumers overestimate private benefits of ultra-processed food (over-consumption) and underestimate long-term benefits of education (under-consumption)","Both are under-consumed","Both are over-consumed","Information gaps only affect producers"],0,"Imperfect information distorts perceived private benefits, causing over-consumption of demerit goods and under-consumption of merit goods."],
+
+      // --- 1.4 GOVERNMENT INTERVENTION & FAILURE (22) ---
+      ["q79","1.4","1.4.1","Diagram Mechanics","To internalise a negative production externality where MSC diverges above MPC, how should a specific tax be set to hit Qopt precisely?",["Equal to MEC specifically at Qopt","Equal to MEC at Qm","Equal to Pm","Equal to total external cost divided by Qm"],0,"When MSC diverges from MPC, the vertical tax wedge must equal MEC AT Qopt so MPC+tax intersects demand at Qopt."],
+      ["q80","1.4","1.4.1","A* Evaluation","Beyond weak demand cuts due to addiction (inelastic PED), which pair of side effects poses major evaluative drawbacks to high cigarette excise duties?",["Regressive impact on low-income households and expansion of illicit black markets","Progressive redistribution and lower tax evasion","Outward PPF shift and zero producer surplus","Falling inflation and lower tax revenue"],0,"Indirect taxes take a higher % of income from poorer households (regressive) and incentivise smuggling/counterfeits."],
+      ["q81","1.4","1.4.1","A* Evaluation","How can a government mitigate both the regressive burden and weak short-run demand response of a carbon or sugar tax?",["Hypothecate (ring-fence) the tax revenue to subsidise healthier/greener substitutes and compensate low-income households","Set the tax to zero whenever PED is inelastic","Replace it with a non-binding maximum price","Return tax revenue unconditionally to polluters"],0,"Hypothecating revenue into close substitutes makes demand more elastic over time while offsetting regressive impacts."],
+      ["q82","1.4","1.4.1","Application & Policy","A government subsidises bus fares to correct positive externalities, yet commuter car use barely falls. Which demand condition best explains this?",["Bus travel has price inelastic demand and low positive XED with car use","Bus travel has elastic demand and high XED with cars","Buses and cars are strong complements","Bus travel has zero YED"],0,"Inelastic PED limits ridership growth; low positive XED (weak substitutes) means cheaper buses fail to pull drivers out of cars."],
+      ["q83","1.4","1.4.1","A* Evaluation","Ongoing subsidies to domestic solar manufacturers risk which specific long-run microeconomic drawback?",["Protected firms may become complacent (X-inefficient) and fail to minimise costs","Subsidies force all domestic firms to exit","Subsidies shift demand leftward","Subsidies eliminate opportunity cost"],0,"Subsidies cushion firms from competitive pressure, breeding productive (X-) inefficiency alongside heavy taxpayer opportunity cost."],
+      ["q84","1.4","1.4.1","Diagram Mechanics","As shown above, a city imposes a binding maximum rent of £900 where equilibrium is £1,300. What is the immediate market effect?",["Persistent excess demand (Qd > Qs) and a contraction in quantity supplied","Persistent excess supply and an extension in Qs","An immediate rightward shift of housing supply","No change in Qs"],0,"A binding price ceiling (below equilibrium) extends Qd and contracts Qs, creating persistent excess demand (shortage).","pctrl","max"],
+      ["q85","1.4","1.4.1","A* Evaluation","What secondary consequences emerge under a binding rent ceiling—and what happens if a maximum price is set ABOVE equilibrium?",["Deteriorating housing quality, illegal side payments, and non-price rationing; a ceiling above equilibrium is non-binding with zero effect","Higher landlord maintenance; ceiling above equilibrium creates a shortage","Elimination of black markets; ceiling above equilibrium creates surplus","Outward supply shift; ceiling above equilibrium lowers price"],0,"Binding rent caps breed poor maintenance, illegal 'key money', and queues. A max price ABOVE equilibrium is non-binding!"],
+      ["q86","1.4","1.4.1","Quantitative","As shown above, grain clears at £140/t and 800t. A guaranteed minimum price of £180/t yields Qd = 650t and Qs = 1,050t. What is the direct govt cost of buying the surplus?",["£72,000","£189,000","£56,000","£16,000"],0,"Surplus = 1,050 &minus; 650 = 400t. Direct cost = 400 &times; £180 = £72,000.","pctrl","min"],
+      ["q87","1.4","1.4.1","Application & Policy","Scotland enforces Minimum Unit Pricing (MUP) on alcohol without buying unsold surplus. With inelastic demand, how do consumption and supermarket revenue respond vs an indirect tax?",["Consumption falls modestly; supermarkets keep the extra revenue rather than the Treasury","Consumption falls to zero; Treasury gets all revenue","Supermarket revenue falls sharply","Govt spends billions storing unsold cider"],0,"With MUP (no buffer stock) on an inelastic good, higher price raises total revenue—captured by retailers/producers as windfall profit."],
+      ["q88","1.4","1.4.1","Quantitative","Under cap-and-trade, Firm A abates carbon at £15/t, Firm B at £60/t. If permits trade at £35/t, what is the efficient outcome?",["Firm A abates and sells spare permits to Firm B, cutting total industry abatement costs","Firm B abates and sells permits to Firm A","Both refuse to trade and pay fines","Total emissions rise above the cap"],0,"Firm A gains +£20/t by abating and selling; Firm B saves £25/t by buying permits. Emissions stay capped at lowest cost."],
+      ["q89","1.4","1.4.1","A* Evaluation","Industry lobbying leads to over-allocation of free carbon permits. What happens, and what global risk arises if the cap is later tightened aggressively?",["Permit prices collapse, weakening abatement incentives; tightening risks carbon leakage abroad","Permit prices skyrocket; tightening guarantees zero global emissions","Firms innovate rapidly when permits are free","Over-allocation shifts permit supply leftward"],0,"Too many permits crash the price (early EU ETS); aggressive unilateral caps risk firms relocating to lax jurisdictions (carbon leakage)."],
+      ["q90","1.4","1.4.1","A* Evaluation","While direct state provision of flood defences solves free riding, what are two primary microeconomic limitations?",["Lack of profit motives breeds X-inefficiency, and absence of price signals obscures true MSB","Flood defences become rivalrous","It creates negative consumption externalities","Zero opportunity cost for taxpayers"],0,"State monopolies lack competitive discipline (X-inefficiency) and lack market price signals to judge Qopt."],
+      ["q91","1.4","1.4.1","Diagram Mechanics","A £30m media campaign highlights cardiovascular risks of high-salt ready meals. Diagrammatically, what is it trying to achieve, and why might impact be weak?",["Shift MPB leftward toward MSB; habitual tastes, myopia, and overload blunt response","Shift MPC rightward toward MSC","Shift MSB rightward toward MPB","Create a binding minimum price"],0,"Information provision aligns perceived private benefit (MPB) with true social benefit (MSB), shifting demand left—though habit blunts response."],
+      ["q92","1.4","1.4.1","A* Evaluation","Compared with front-of-pack nutrition labels (information provision), what is a relative advantage and disadvantage of banning high-sugar recipes (regulation)?",["Overrides habitual bias with certainty; incurs monitoring/compliance costs and gives no incentive to beat the standard","Preserves full consumer choice; zero enforcement cost","Raises huge tax revenue; is regressive","Shifts MPB rightward; eliminates black markets"],0,"Regulation delivers fast, certain results even when consumers ignore labels, but requires costly enforcement and gives no reward for beating the cap."],
+      ["q93","1.4","1.4.1","Concept & Precision","Senior officials of a water regulator are recruited from—and retire onto the boards of—water utilities, resulting in lenient fines. What is this?",["Regulatory capture","Adverse selection","The invisible hand","Allocative efficiency"],0,"Regulatory capture occurs when a regulator ends up serving the commercial interests of the industry it polices rather than the public."],
+      ["q94","1.4","1.4.2","Quantitative","A policy cuts £50m of pollution damage by £15m, but costs £22m to enforce and causes £18m in deadweight losses. Why is this strictly government failure?",["It generated a net welfare loss of £25m compared with non-intervention","Any policy not cutting 100% of pollution is failure","Enforcement exceeded £10m","Firms still earned normal profit"],0,"Government failure = net welfare loss vs non-intervention. Benefit (+£15m) &minus; Costs (£22m + £18m) = &minus;£25m."],
+      ["q95","1.4","1.4.2","Application & Policy","Guaranteed dairy minimum prices above world levels cause farmers to divert arable land into dairy, creating unsaleable butter mountains. Which 1.4.2 cause of government failure is this?",["Distortion of price signals","Excessive administrative costs","Regulatory capture","Symmetric information"],0,"Artificially high guaranteed prices send false profit signals, pulling scarce resources into chronic overproduction."],
+      ["q96","1.4","1.4.2","Application & Policy","Doubling landfill tax triples illegal rural fly-tipping, costing councils more to clean up than the environmental gain. What does this exemplify?",["Government failure driven by unintended consequences","Successful internalisation of externalities","Complete market failure","Productive efficiency"],0,"When a policy triggers unforeseen behavioural responses whose social costs outweigh intended benefits, it is unintended consequences."],
+      ["q97","1.4","1.4.2","Application & Policy","Officials cannot measure each rural workshop's true noise MEC and spend £12m on acoustic inspectors to prevent £4m of noise damage. Which two 1.4.2 causes occur?",["Information gaps and excessive administrative costs","Distortion of price signals and moral hazard","Regulatory capture and adverse selection","Free riding and diminishing MU"],0,"Inability to measure true MEC = information gaps; £12m bureaucracy &gt; £4m benefit = excessive administrative costs."],
+      ["q98","1.4","1.4.2","Application & Policy","Maize bioethanol subsidies prompt tropical deforestation (releasing more CO2 than saved) and spike global food prices. Which two 1.4.2 causes best explain this?",["Distortion of price signals and unintended consequences","Excessive administrative costs and regulatory capture","Moral hazard and non-excludability","Adverse selection and symmetric info"],0,"Biofuel subsidies distorted agricultural price signals and triggered severe unintended consequences (deforestation &amp; food inflation)."],
+      ["q99","1.4","1.4.2","Application & Policy","Strict rent caps plus tight planning rules collapse new housebuilding by 60% and raise homelessness. Why is this classic government failure?",["The policies distorted price signals to developers and created unintended consequences that worsened overall housing welfare","Housing is a pure public good","Rent caps shifted housing demand leftward","Planning rules eliminated asymmetric info"],0,"Suppressing price signals and restricting supply choked off construction, worsening the shortage (net welfare loss)."],
+      ["q100","1.4","1.4.2","A* Evaluation","When tackling complex failures like urban congestion and air pollution, what represents the strongest A* policy conclusion?",["A coordinated policy mix (pricing/taxes + hypothecated transport subsidies + regulation + info) outperforms any single blunt instrument","A single massive indirect tax is always optimal regardless of PED","Governments should never intervene","Information campaigns alone always hit Qopt immediately"],0,"Combining price incentives with better substitutes (raising PED/XED) and targeted rules minimises government failure."]
+    ];
+
+    const MCQS = RAW_MCQS.map(r => ({
+      id:r[0], group:"mcq", kind:"mcq", section:r[1], specCode:r[2], angle:r[3],
+      question:r[4], options:r[5], correctIndex:r[6], rationale:r[7],
+      svgId:r[8]||null, svgSt:r[9]||null
+    }));
+
+    // =========================================================================
+    // 4. 44 BLANK-PAGE COLD RECALL CARDS (12 DEF + 10 CALC + 11 BLIND DIAG + 11 MECH/EVAL)
+    // =========================================================================
+    const RECALL_CARDS = [
+      // --- TYPE 1: DEFINITIONS & DISTINCTIONS (12) ---
+      { id:"r1", group:"recall", kind:"def", section:"1.1", specCode:"1.1.1", question:"Define ceteris paribus and explain why economists build simplified models instead of running lab experiments.", points:["Ceteris paribus = 'all other things being equal'—holding other variables constant to isolate one causal relationship.","Economics is a social science studying human behaviour in complex, interconnected systems where variables cannot be isolated in a lab.","Models strip away secondary variables to generate testable predictions."] },
+      { id:"r2", group:"recall", kind:"def", section:"1.1", specCode:"1.1.2", question:"Distinguish between a positive and a normative statement, and explain why a false factual claim is still positive.", points:["Positive: objective, factual claim that can be tested/falsified against empirical evidence.","Normative: subjective opinion containing a value judgement ('ought', 'should', 'excessive', 'fair').","A false factual claim is still positive because it can be empirically tested and disproved."] },
+      { id:"r3", group:"recall", kind:"def", section:"1.1", specCode:"1.1.3", question:"Define opportunity cost, distinguish a free good from an economic good, and list all 4 factor rewards.", points:["Opportunity cost = the value of the NEXT BEST alternative forgone (never the sum of all options).","Free good = zero opportunity cost (e.g. sunlight). Economic good = uses scarce resources (even NHS care 'free at point of use').","Factor rewards: Land = rent, Labour = wages, Capital = interest, Enterprise = profit."] },
+      { id:"r4", group:"recall", kind:"def", section:"1.1", specCode:"1.1.4", question:"State the exact difference between productive efficiency and allocative efficiency on a PPF.", points:["Productive efficiency: operating ON the PPF boundary—maximum output from given resources, no idle factors.","Allocative efficiency: producing the exact mix of goods that maximises society's welfare (matches preferences).","Every point ON the PPF is productively efficient; only ONE specific point is allocatively efficient."] },
+      { id:"r5", group:"recall", kind:"def", section:"1.2", specCode:"1.2.2", question:"Define diminishing marginal utility and explain how it derives the downward-sloping demand curve.", points:["Diminishing MU: as a consumer consumes extra units of a good, the additional satisfaction (MU) from each extra unit falls.","Because MU falls, a rational consumer's willingness to pay falls for each extra unit.","Therefore, consumers will only buy more units if price falls &rarr; downward-sloping demand curve."] },
+      { id:"r6", group:"recall", kind:"def", section:"1.2", specCode:"1.2.2", question:"Distinguish derived demand, composite demand, joint demand, and joint supply with one example each.", points:["Derived demand: good/factor demanded as an input for another good (e.g. cobalt for EVs).","Composite demand: one good has two+ distinct uses (e.g. milk for drinking &amp; cheese).","Joint demand: complements bought together (e.g. printers &amp; ink).","Joint supply: producing one good automatically yields another as a by-product (e.g. beef &amp; leather)."] },
+      { id:"r7", group:"recall", kind:"def", section:"1.2", specCode:"1.2.5", question:"Define the 'short run' vs 'long run' in supply theory, and explain how this affects PES.", points:["Short run: period in which AT LEAST ONE factor of production (e.g. capital/factory space) is fixed.","Long run: period in which ALL factors of production are variable.","Because firms can expand capacity in the long run, PES is always more elastic in the long run than the short run."] },
+      { id:"r8", group:"recall", kind:"def", section:"1.3", specCode:"1.3.1", question:"Define market failure formally, and distinguish partial from complete market failure with examples.", points:["Market failure: when the price mechanism leads to a misallocation of resources resulting in a net welfare loss.","Partial market failure: a market exists but supplies the wrong Q/P (e.g. polluting cement, under-consumed vaccines).","Complete market failure: missing market—zero private provision (e.g. pure public goods like flood defences)."] },
+      { id:"r9", group:"recall", kind:"def", section:"1.3", specCode:"1.3.3", question:"Define a pure public good (both strict criteria), explain free riding, and define a quasi-public good.", points:["Non-rivalry: one person's consumption does not reduce availability for others.","Non-excludability: impossible/prohibitively costly to stop non-payers consuming it.","Free-rider problem: rational agents wait for others to pay &rarr; no private revenue &rarr; missing market.","Quasi-public good: loses one trait at peak times (e.g. congested toll-free motorway becomes rivalrous)."] },
+      { id:"r10", group:"recall", kind:"def", section:"1.3", specCode:"1.3.4", question:"Distinguish adverse selection from moral hazard with a clear Theme 1 example of each.", points:["Adverse selection (BEFORE contract): hidden info drives good quality/low-risk agents out (Akerlof's used-car 'lemons', health insurance).","Moral hazard (AFTER contract): insulated from full risk, an agent behaves more recklessly (cyclist not locking insured bike)."] },
+      { id:"r11", group:"recall", kind:"def", section:"1.3", specCode:"1.3.4", question:"Distinguish symmetric imperfect information from asymmetric information with one example each.", points:["Symmetric imperfect info: both buyer and seller share the same limited knowledge (e.g. unknown 20-year health effects of a new additive; forecasting 40-year pension returns).","Asymmetric info: one party holds superior knowledge and can exploit the other (e.g. used-car dealer hiding a gearbox fault)."] },
+      { id:"r12", group:"recall", kind:"def", section:"1.4", specCode:"1.4.2", question:"Define government failure formally and define regulatory capture.", points:["Government failure: occurs when government intervention leads to a NET WELFARE LOSS compared with non-intervention.","Regulatory capture: when a regulatory body ends up advancing the commercial interests of the industry it polices rather than the public interest."] },
+
+      // --- TYPE 2: QUANTITATIVE MATHS (10 AUTO-GRADED BLANK-BOX) ---
+      { id:"r13", group:"recall", kind:"calc", section:"1.1", specCode:"1.1.4", question:"On a PPF, moving from B (120 capital, 440 consumer) to C (140 capital, 340 consumer), calculate the marginal opportunity cost (in consumer goods) per additional capital good.", expected:5, tol:0.01, reqSign:false, hint:"Enter a number (e.g. 5)", answer:"&Delta;Capital = +20; &Delta;Consumer = 100 sacrificed &rarr; 100 &divide; 20 = <strong>5 consumer goods</strong>." },
+      { id:"r14", group:"recall", kind:"calc", section:"1.2", specCode:"1.2.3", question:"Peak rail fares rise from £40 to £48, cutting daily sales from 5,000 to 4,400. Calculate exact PED (include the minus sign!).", expected:-0.6, tol:0.01, reqSign:true, hint:"Include minus sign (e.g. -0.6)", answer:"%&Delta;P = (+8 &divide; 40) &times; 100 = +20%. %&Delta;Q = (&minus;600 &divide; 5,000) &times; 100 = &minus;12%. PED = &minus;12% &divide; 20% = <strong>&minus;0.6</strong>." },
+      { id:"r15", group:"recall", kind:"calc", section:"1.2", specCode:"1.2.3", question:"A streaming platform sells 1,000 plans at £20 each where PED = -2.0. If it cuts price by 10%, calculate its new monthly Total Revenue (£).", expected:21600, tol:1, reqSign:false, hint:"Enter £ amount (e.g. 21600)", answer:"New P = £18. %&Delta;Q = (&minus;2.0)(&minus;10%) = +20% &rarr; New Q = 1,200. New TR = £18 &times; 1,200 = <strong>£21,600</strong>." },
+      { id:"r16", group:"recall", kind:"calc", section:"1.2", specCode:"1.2.3", question:"Economy coffee has YED = -1.5 and XED with branded tea = +0.5. If real incomes fall 4% and tea price rises 10%, calculate the combined % change in quantity demanded.", expected:11, tol:0.1, reqSign:false, hint:"Enter % value (e.g. +11 or 11)", answer:"Income effect: (&minus;1.5)(&minus;4%) = +6%. Cross-price effect: (+0.5)(+10%) = +5%. Total = <strong>+11%</strong>." },
+      { id:"r17", group:"recall", kind:"calc", section:"1.2", specCode:"1.2.5", question:"Lithium price rises from £12,000 to £15,000/t, while 3-month mine output rises from 400t to 420t. Calculate short-run PES.", expected:0.2, tol:0.01, reqSign:false, hint:"Enter numeric value (e.g. 0.2)", answer:"%&Delta;P = +25%; %&Delta;Q = +5% &rarr; PES = +5% &divide; +25% = <strong>+0.2</strong> (price inelastic)." },
+      { id:"r18", group:"recall", kind:"calc", section:"1.2", specCode:"1.2.8", question:"Linear demand hits P-axis at £50. Equilibrium moves from (£20, 300) to (£30, 200) after an inward supply shift. Calculate the exact DECREASE in Consumer Surplus (£).", expected:2500, tol:1, reqSign:false, hint:"Enter £ decrease (e.g. 2500)", answer:"Old CS = &frac12;(30)(300) = £4,500; New CS = &frac12;(20)(200) = £2,000 &rarr; Decrease = <strong>£2,500</strong>." },
+      { id:"r19", group:"recall", kind:"calc", section:"1.2", specCode:"1.2.8", question:"Linear supply hits P-axis at £10. Equilibrium moves from (£30, 400) to (£40, 600) after an outward demand shift. Calculate the exact INCREASE in Producer Surplus (£).", expected:5000, tol:1, reqSign:false, hint:"Enter £ increase (e.g. 5000)", answer:"Old PS = &frac12;(20)(400) = £4,000; New PS = &frac12;(30)(600) = £9,000 &rarr; Increase = <strong>£5,000</strong>." },
+      { id:"r20", group:"recall", kind:"calc", section:"1.2", specCode:"1.2.9", question:"Soft drinks clear at £2.00 and 5,000/day. A £0.60 specific tax raises consumer price to £2.40 and cuts sales to 4,000/day. Calculate the daily CONSUMER tax incidence (£).", expected:1600, tol:1, reqSign:false, hint:"Enter £ amount (e.g. 1600)", answer:"Consumer pays +£0.40/bottle &times; 4,000 = <strong>£1,600</strong> (Producer incidence = £0.20 &times; 4,000 = £800)." },
+      { id:"r21", group:"recall", kind:"calc", section:"1.3", specCode:"1.3.2", question:"Negative production externality (linear, MPB = MSB): Qm = 500t at £80, Qopt = 350t at £95, MEC at Qm = £30/t. Calculate the monetary welfare loss (£).", expected:2250, tol:1, reqSign:false, hint:"Enter £ amount (e.g. 2250)", answer:"WL = &frac12; &times; (500 &minus; 350) &times; £30 = <strong>£2,250</strong>. Trap: never use (Popt &minus; Pm = £15) as height!" },
+      { id:"r22", group:"recall", kind:"calc", section:"1.4", specCode:"1.4.1", question:"Grain clears at £140/t and 800t. A guaranteed minimum price of £180/t yields Qd = 650t and Qs = 1,050t. Calculate direct govt surplus-purchase cost (£).", expected:72000, tol:1, reqSign:false, hint:"Enter £ amount (e.g. 72000)", answer:"Surplus = 1,050 &minus; 650 = 400t &rarr; 400 &times; £180 = <strong>£72,000</strong>." },
+
+      // --- TYPE 3: BLIND DIAGRAM RECALL (11 STRIPPED [?] SVGs) ---
+      { id:"r23", group:"recall", kind:"bdiag", section:"1.1", specCode:"1.1.4", svgId:"ppf", svgSt:"piv", question:"Blind Diagram Recall (1.1.4): Identify PPF1, PPF2, the shift type, and what movement A &rarr; B represents.", points:["PPF1 &rarr; PPF2 is a pivotal outward shift on the consumer/healthcare axis (sector-specific tech/capital gain).","Point A inside PPF1 represents idle/unemployed resources (productively inefficient).","Movement A &rarr; B represents actual economic growth (falling unemployment, moving closer to the frontier)."] },
+      { id:"r24", group:"recall", kind:"bdiag", section:"1.2", specCode:"1.2.6", svgId:"ds", svgSt:"ex", question:"Blind Diagram Recall (1.2.6): Identify the two dashed disequilibrium lines and explain how each clears.", points:["Top dashed line (above Pe): Excess Supply (Qs &gt; Qd) &rarr; price falls, Qs contracts, Qd extends until clearing.","Bottom dashed line (below Pe): Excess Demand (Qd &gt; Qs) &rarr; price rises, Qs extends, Qd contracts until clearing."] },
+      { id:"r25", group:"recall", kind:"bdiag", section:"1.2", specCode:"1.2.3", svgId:"ped", svgSt:"lin", question:"Blind Diagram Recall (1.2.3): Identify the three PED zones along this linear demand curve and where TR is maximised.", points:["Upper half: |PED| &gt; 1 (price elastic) — cutting P raises TR.","Exact midpoint: |PED| = 1 (unitary elastic) — Total Revenue is MAXIMISED here.","Lower half: |PED| &lt; 1 (price inelastic) — raising P raises TR."] },
+      { id:"r26", group:"recall", kind:"bdiag", section:"1.2", specCode:"1.2.8", svgId:"surp", svgSt:"base", question:"Blind Diagram Recall (1.2.8): Identify both shaded triangles and state their exact area formulas.", points:["Top green triangle (below D, above Pe): Consumer Surplus = &frac12;(Pmax &minus; Pe) &times; Qe.","Bottom indigo triangle (above S, below Pe): Producer Surplus = &frac12;(Pe &minus; Pmin) &times; Qe."] },
+      { id:"r27", group:"recall", kind:"bdiag", section:"1.2", specCode:"1.2.9", svgId:"tax", svgSt:"spec", question:"Blind Diagram Recall (1.2.9): Identify the two shaded tax incidence boxes and Q2 on this specific tax diagram.", points:["Top red box: Consumer Tax Incidence = (P2 &minus; P1) &times; Q2.","Bottom indigo box: Producer Tax Incidence = (P1 &minus; Pp) &times; Q2.","Total Tax Revenue = both boxes combined = (P2 &minus; Pp) &times; Q2 (always multiplied by NEW quantity Q2)."] },
+      { id:"r28", group:"recall", kind:"bdiag", section:"1.2", specCode:"1.2.9", svgId:"sub", svgSt:"base", question:"Blind Diagram Recall (1.2.9): Identify the two shaded subsidy incidence boxes and total government cost.", points:["Top indigo box: Producer Subsidy Gain = (Pp &minus; P1) &times; Q2.","Bottom green box: Consumer Subsidy Gain = (P1 &minus; Pc) &times; Q2.","Total Govt Expenditure = (Pp &minus; Pc) &times; Q2."] },
+      { id:"r29", group:"recall", kind:"bdiag", section:"1.3", specCode:"1.3.2", svgId:"ext_np", svgSt:"mf", question:"Blind Diagram Recall (1.3.2): Label all 3 curves, Qopt, Qm, and the shaded triangle (Negative Production Externality).", points:["Upper supply = MSC; lower supply = MPC (diverging upward as MEC rises).","Demand = MPB = MSB.","Qm (MPC=MPB) &gt; Qopt (MSC=MSB) &rarr; overproduction.","Shaded WL triangle lies between Qopt and Qm and points toward Qopt."] },
+      { id:"r30", group:"recall", kind:"bdiag", section:"1.3", specCode:"1.3.2", svgId:"ext_nc", svgSt:"mf", question:"Blind Diagram Recall (1.3.2): Label all 3 curves, Qopt, Qm, and the shaded triangle (Negative Consumption Externality).", points:["Supply = MPC = MSC.","Upper demand = MPB; lower demand = MSB (negative consumption externality pulls MSB below MPB).","Qm &gt; Qopt (over-consumption); WL triangle points left toward Qopt."] },
+      { id:"r31", group:"recall", kind:"bdiag", section:"1.3", specCode:"1.3.2", svgId:"ext_pc", svgSt:"mf", question:"Blind Diagram Recall (1.3.2): Label all 3 curves, Qm, Qopt, and the shaded triangle (Positive Consumption Externality).", points:["Supply = MPC = MSC.","Upper demand = MSB; lower demand = MPB (MSB &gt; MPB by MEB).","Qm &lt; Qopt (under-consumption); WL triangle points right toward Qopt."] },
+      { id:"r32", group:"recall", kind:"bdiag", section:"1.3", specCode:"1.3.2", svgId:"ext_pp", svgSt:"mf", question:"Blind Diagram Recall (1.3.2): Label all 3 curves, Qm, Qopt, and the shaded triangle (Positive Production Externality).", points:["Demand = MPB = MSB.","Upper supply = MPC; lower supply = MSC (external production benefits lower net social cost).","Qm &lt; Qopt (underproduction); WL triangle points right toward Qopt."] },
+      { id:"r33", group:"recall", kind:"bdiag", section:"1.4", specCode:"1.4.1", svgId:"pctrl", svgSt:"min", question:"Blind Diagram Recall (1.4.1): Identify Pmin, Qd, Qs, and the shaded rectangle on this buffer-stock minimum price diagram.", points:["Pmin sits ABOVE Pe (binding floor).","At Pmin, Qs &gt; Qd creating Excess Supply (surplus = Qs &minus; Qd).","Shaded rectangle = Pmin &times; (Qs &minus; Qd) = direct govt cost to buy the surplus."] },
+
+      // --- TYPE 4: MECHANISMS & A* EVALUATION TRIGGERS (11) ---
+      { id:"r34", group:"recall", kind:"mech", section:"1.1", specCode:"1.1.5", question:"List all 4 functions of money and explain which two break down fastest during hyperinflation.", points:["1. Medium of exchange (solves barter's double coincidence of wants).","2. Measure of value / unit of account.","3. Store of value.","4. Method of deferred payment.","Hyperinflation destroys Store of Value and Method of Deferred Payment fastest as purchasing power evaporates."] },
+      { id:"r35", group:"recall", kind:"mech", section:"1.1", specCode:"1.1.6", question:"Contrast the core arguments of Adam Smith, Friedrich Hayek, and Karl Marx on economic systems.", points:["Smith: 'invisible hand'—self-interest + competition + prices allocate resources efficiently.","Hayek: 'knowledge problem'—dispersed local knowledge cannot be aggregated by central planners without prices.","Marx: capitalism exploits labour (surplus value), widens inequality, and collapses via class conflict."] },
+      { id:"r36", group:"recall", kind:"mech", section:"1.2", specCode:"1.2.7", question:"Explain all 3 functions of the price mechanism following a sudden supply shock (e.g. drought cutting olive oil).", points:["1. Signalling: higher price conveys heightened scarcity to buyers and sellers.","2. Rationing: higher price prices out lower-value buyers, rationing scarce stock to those willing &amp; able to pay.","3. Incentive: higher profit margins incentivise producers to allocate more resources/retrain into the market."] },
+      { id:"r37", group:"recall", kind:"mech", section:"1.2", specCode:"1.2.6", question:"Explain step-by-step how excess supply clears in a free market (using exact Edexcel terminology).", points:["At P1 &gt; Pe, Qs &gt; Qd (excess supply / unsold stock).","Firms cut prices to clear unsold inventory.","Lower price causes a CONTRACTION in Qs and an EXTENSION in Qd (movements along curves, NEVER shifts) until Qd = Qs at Pe."] },
+      { id:"r38", group:"recall", kind:"mech", section:"1.2", specCode:"1.2.10", question:"List all 3 behavioural limits to rationality in Edexcel 1.2.10 with a real-world example of each.", points:["1. Influence of other people's behaviour (herding/social norms — e.g. housing bubbles).","2. Habitual behaviour (inertia/defaults — e.g. auto-enrolment pensions).","3. Consumer weakness at computation (failing to compare complex multi-part mobile/broadband tariffs)."] },
+      { id:"r39", group:"recall", kind:"mech", section:"1.4", specCode:"1.4.1", question:"Give 3 strong A* evaluative reasons why a Pigouvian indirect tax may fail (+ 1 synthesis).", points:["1. Inelastic PED (addiction/habit/no close substitutes) means consumption falls very little.","2. Regressive burden: takes a higher % of income from poorer households.","3. Info gaps (hard to measure exact MEC at Qopt) + high taxes fuel black markets/smuggling.","A* synthesis: hypothecate revenue into close substitutes &amp; low-income compensation."] },
+      { id:"r40", group:"recall", kind:"mech", section:"1.4", specCode:"1.4.1", question:"Give 3 strong A* evaluative criticisms of government subsidies (e.g. bus fares or solar panels).", points:["1. High taxpayer opportunity cost (funding diverted from NHS/education or higher borrowing).","2. Inelastic PED &amp; low XED with substitutes (e.g. buses vs cars) blunt demand expansion.","3. Ongoing subsidies cushion firms from competition, breeding complacency / productive (X-) inefficiency."] },
+      { id:"r41", group:"recall", kind:"mech", section:"1.4", specCode:"1.4.1", question:"Compare a binding rent ceiling (max price) with Scottish alcohol Minimum Unit Pricing (min price without buffer stock).", points:["Rent ceiling (below Pe): creates excess demand (shortage), poor maintenance, illegal 'key money', queues.","Alcohol MUP (above Pe, no govt buying): cuts consumption modestly on inelastic cider; retailers/supermarkets capture extra windfall revenue rather than the Treasury."] },
+      { id:"r42", group:"recall", kind:"mech", section:"1.4", specCode:"1.4.1", question:"Explain how cap-and-trade pollution permits minimise abatement costs, and state 2 major flaws.", points:["Govt sets fixed emissions cap; low-cost abaters cut emissions and sell spare permits to high-cost abaters &rarr; lowest-cost industry abatement.","Flaw 1: Over-allocation crashes permit prices, removing abatement incentives (early EU ETS).","Flaw 2: Aggressive unilateral tightening risks carbon leakage (firms relocating abroad)."] },
+      { id:"r43", group:"recall", kind:"mech", section:"1.4", specCode:"1.4.1", question:"Contrast direct state provision, regulation, and information provision as policy tools.", points:["State provision: solves free riding on public goods, but lacks profit motive (X-inefficiency) and price signals (hard to judge Qopt).","Regulation: fast, certain results overriding habit, but costly enforcement, regulatory capture risk, and zero incentive to beat the standard.","Information provision: preserves choice &amp; shifts MPB toward MSB, but habit/myopia/overload often blunt response."] },
+      { id:"r44", group:"recall", kind:"mech", section:"1.4", specCode:"1.4.2", question:"List all 4 Edexcel 1.4.2 causes of government failure with a concrete real-world example of each.", points:["1. Distortion of price signals (e.g. CAP dairy minimum prices &rarr; butter mountains).","2. Unintended consequences (e.g. high landfill tax &rarr; illegal rural fly-tipping; rent caps &rarr; housebuilding collapse).","3. Excessive administrative costs (e.g. inspection/bureaucracy costs exceeding social benefit).","4. Information gaps (e.g. officials unable to measure true MEC/MSB accurately)."] }
+    ];
+
+    const ALL_ITEMS = [...MCQS, ...RECALL_CARDS];
+
+    // =========================================================================
+    // 5. INTERACTIVE DIAGRAM VAULT (ALL 11 THEME 1 GRAPHS)
+    // =========================================================================
+    const DIAGRAMS = [
+      { id:"ppf", spec:"1.1.4", title:"1. Concave vs Linear PPF & Pivotal Shifts", states:[{id:"base",l:"Base Concave"},{id:"out",l:"Outward Growth"},{id:"in",l:"Inward Shift"},{id:"piv",l:"Pivotal Shift"},{id:"lin",l:"Straight-Line"}],
+        shifts:["<strong>Outward shift:</strong> More/better factors (CELL) — net capital investment, immigration, education, new tech.","<strong>Inward shift:</strong> Natural disasters, war, depreciation &gt; investment, brain drain.","<strong>Pivotal shift:</strong> Tech/productivity gain in ONE sector only.","<strong>Movement ALONG vs SHIFT:</strong> Reallocating resources moves along PPF; falling unemployment moves from inside toward boundary (actual growth)."],
+        mech:["Concave shape reflects increasing marginal opportunity cost (imperfect factor substitutability).","Allocating more to capital goods lowers current living standards but expands future PPF."],
+        maths:["<strong>Marginal OC</strong> = Good Y sacrificed &divide; Extra Good X gained.","<strong>Net Investment</strong> = Gross Investment &minus; Depreciation."],
+        eval:["<strong>Trap:</strong> Every point ON PPF is productively efficient, but only ONE point is allocatively efficient.","<strong>A* Eval:</strong> Potential growth (outward shift) needs sufficient AD to become actual growth."] },
+      { id:"ds", spec:"1.2.2–1.2.7", title:"2. Supply & Demand Equilibrium + Excess S/D", states:[{id:"base",l:"Equilibrium"},{id:"dr",l:"Demand Right"},{id:"sl",l:"Supply Left"},{id:"ex",l:"Excess S & D"}],
+        shifts:["<strong>Demand shifters (PASIFIC):</strong> Population, Advertising, Substitutes' P, Income, Fashion, Interest rates, Complements' P.","<strong>Supply shifters (PINTSWC):</strong> Productivity, Indirect taxes, Number of firms, Tech, Subsidies, Weather, Costs.","<strong>Own Price:</strong> NEVER shifts a curve—causes extension/contraction ALONG the curve."],
+        mech:["D shifts right &rarr; excess demand at P1 &rarr; price bid up (signals scarcity, incentivises Qs extension, rations Qd contraction) to (P2, Q2).","Excess supply pushes P down &rarr; Qs contracts, Qd extends."],
+        maths:["Simultaneous opposite shifts (D right + S left) &rarr; P unambiguously rises, Q is indeterminate without shift sizes."],
+        eval:["<strong>Trap:</strong> Never write 'price rises so demand shifts left'—say 'quantity demanded contracts'."] },
+      { id:"ped", spec:"1.2.3 & 1.2.5", title:"3. Linear Demand PED, TR Zones & PES", states:[{id:"lin",l:"Linear PED & TR"},{id:"ext",l:"Extreme PEDs"},{id:"pes",l:"PES Origin Rule"}],
+        shifts:["<strong>PED (SPLAT):</strong> Substitutes, Proportion of income, Luxury/addiction, Time.","<strong>PES:</strong> Production lags, Perishability/stocks, Spare capacity, Factor mobility, SR vs LR."],
+        mech:["Linear demand: elastic above midpoint, unitary (&minus;1) at midpoint (TR maximised), inelastic below.","Inelastic PED: raising P raises TR. Elastic PED: cutting P raises TR."],
+        maths:["<strong>PED</strong> = %&Delta;Qd &divide; %&Delta;P (negative). <strong>PES</strong> = %&Delta;Qs &divide; %&Delta;P (positive).","Any linear supply through origin (0,0) has PES = +1 everywhere."],
+        eval:["<strong>Trap:</strong> Slope &ne; elasticity! And consumer substitutes affect PED only, NEVER PES."] },
+      { id:"surp", spec:"1.2.8", title:"4. Consumer & Producer Surplus Shifts", states:[{id:"base",l:"Base CS & PS"},{id:"sl",l:"Inward Supply (CS Loss)"}],
+        shifts:["Inward supply shift raises P and cuts Q &rarr; shrinks Consumer Surplus.","Outward demand shift raises P and Q &rarr; expands Producer Surplus."],
+        mech:["CS = extra utility above price paid; PS = extra revenue above minimum supply price."],
+        maths:["<strong>CS</strong> = &frac12;(Pmax &minus; Pe) &times; Qe. <strong>PS</strong> = &frac12;(Pe &minus; Pmin) &times; Qe."],
+        eval:["<strong>Trap:</strong> Always check if an exam question asks for NEW surplus or the CHANGE in surplus!"] },
+      { id:"tax", spec:"1.2.9", title:"5. Specific vs Ad Valorem Tax Incidence", states:[{id:"spec",l:"Specific Tax"},{id:"adv",l:"Ad Valorem"},{id:"inel",l:"Inelastic Demand"}],
+        shifts:["<strong>Specific tax:</strong> Fixed £/unit &rarr; parallel upward shift.","<strong>Ad valorem (%):</strong> £ tax grows with price &rarr; pivotal diverging upward shift."],
+        mech:["Tax raises marginal cost &rarr; S shifts left &rarr; consumer pays P2, producer keeps Pp = P2 &minus; tax.","More inelastic side of the market bears the larger share of the tax."],
+        maths:["<strong>Total Tax</strong> = (P2 &minus; Pp) &times; Q2. <strong>Consumer</strong> = (P2 &minus; P1) &times; Q2. <strong>Producer</strong> = (P1 &minus; Pp) &times; Q2."],
+        eval:["<strong>Trap:</strong> Multiply by NEW quantity Q2, never old Q1! Indirect taxes are regressive."] },
+      { id:"sub", spec:"1.2.9", title:"6. Government Subsidy Incidence & Cost", states:[{id:"base",l:"Specific Subsidy"},{id:"inel",l:"Inelastic Demand"}],
+        shifts:["Specific subsidy shifts supply downward/rightward in parallel (S1&rarr;S2)."],
+        mech:["Consumer price falls P1&rarr;Pc; producer receives Pp = Pc + subsidy.","Inelastic demand &rarr; big price drop (high consumer gain), small Q increase."],
+        maths:["<strong>Govt Cost</strong> = (Pp &minus; Pc) &times; Q2. <strong>Producer</strong> = (Pp &minus; P1) &times; Q2. <strong>Consumer</strong> = (P1 &minus; Pc) &times; Q2."],
+        eval:["<strong>A* Eval:</strong> High taxpayer opportunity cost; ongoing subsidies risk X-inefficiency."] },
+      { id:"ext_np", spec:"1.3.2 & 1.4.1", title:"7. Negative Externality of Production (MSC > MPC)", states:[{id:"mf",l:"Market Failure"},{id:"tax",l:"Pigouvian Tax"}],
+        shifts:["External production costs (pollution) push MSC above MPC (diverging as MEC rises).","Pigouvian tax shifts MPC upward to MPC+tax."],
+        mech:["Free market produces Qm (MPC=MPB) &gt; Qopt (MSC=MSB) &rarr; overproduction &amp; deadweight welfare loss."],
+        maths:["<strong>WL</strong> = &frac12;(Qm &minus; Qopt) &times; MEC at Qm (points to Qopt). <strong>Optimal Tax</strong> = MEC at Qopt."],
+        eval:["<strong>Trap:</strong> Never use (Popt &minus; Pm) as triangle height! Optimal pollution is rarely zero."] },
+      { id:"ext_nc", spec:"1.3.2", title:"8. Negative Externality of Consumption (MPB > MSB)", states:[{id:"mf",l:"Market Failure"}],
+        shifts:["Third-party consumption costs (alcohol/NHS A&amp;E) pull MSB below MPB (MPC = MSC)."],
+        mech:["Free market consumes Qm (MPB=MPC) &gt; Qopt (MSB=MSC) &rarr; over-consumption."],
+        maths:["<strong>WL</strong> = &frac12;(Qm &minus; Qopt) &times; (MPB &minus; MSB) at Qm (points left to Qopt)."],
+        eval:["<strong>Trap:</strong> Draw alcohol/tobacco as MPB &gt; MSB (consumption externality), not MSC &gt; MPC."] },
+      { id:"ext_pc", spec:"1.3.2 & 1.4.1", title:"9. Positive Externality of Consumption (MSB > MPB)", states:[{id:"mf",l:"Market Failure"},{id:"sub",l:"Subsidy"}],
+        shifts:["Third-party consumption benefits (vaccines/education) push MSB above MPB (MPC = MSC).","Subsidy shifts MPC downward to expand Qm &rarr; Qopt."],
+        mech:["Free market stops at Qm (MPB=MPC) &lt; Qopt (MSB=MSC) &rarr; under-consumption."],
+        maths:["<strong>WL</strong> = &frac12;(Qopt &minus; Qm) &times; MEB at Qm (points right to Qopt)."],
+        eval:["<strong>A* Eval:</strong> Inelastic PED or low XED with substitutes (buses vs cars) blunts subsidy impact."] },
+      { id:"ext_pp", spec:"1.3.2", title:"10. Positive Externality of Production (MPC > MSC)", states:[{id:"mf",l:"Market Failure"}],
+        shifts:["Third-party production spillovers (firm-funded apprenticeships) pull MSC below MPC (MPB = MSB)."],
+        mech:["Firms ignore external benefits, producing Qm (MPC=MPB) &lt; Qopt (MSC=MSB) &rarr; underproduction."],
+        maths:["<strong>WL</strong> = &frac12;(Qopt &minus; Qm) &times; (MPC &minus; MSC) at Qm (points right to Qopt)."],
+        eval:["<strong>A* Eval:</strong> Training subsidies or tax credits help internalise positive production spillovers."] },
+      { id:"pctrl", spec:"1.4.1", title:"11. Maximum Price (Rent Cap) & Minimum Price (Floor)", states:[{id:"max",l:"Max Price (Ceiling)"},{id:"min",l:"Min Price (Buffer Stock)"},{id:"mup",l:"Min Price (MUP / No Buying)"}],
+        shifts:["<strong>Binding Max Price:</strong> Set BELOW Pe &rarr; Excess Demand (Qd &gt; Qs).","<strong>Binding Min Price:</strong> Set ABOVE Pe &rarr; Excess Supply (Qs &gt; Qd)."],
+        mech:["Max price contracts Qs and extends Qd &rarr; shortages, quality drops, black markets, queues.","Min price buffer stock = govt buys surplus. MUP = no govt buying; retailers keep extra revenue on inelastic goods."],
+        maths:["<strong>Buffer-Stock Govt Cost</strong> = Pmin &times; (Qs &minus; Qd)."],
+        eval:["<strong>Trap:</strong> Max price ABOVE Pe or Min price BELOW Pe are non-binding (zero effect)!"] }
+    ];
+
+    // =========================================================================
+    // 6. ANKI 3-PASS SPACED REPETITION STATE & ENGINE (144 ITEMS)
+    // =========================================================================
+    const STORE_KEY = "edexcel_9ec0_t1_v4";
+    const DAY = 86400000;
+
+    let state = {
+      cards: {}, // { [id]: { streak:0..3, status:'new'|'learning'|'review'|'mastered', nextDue, attempts, lapses, lastSeen, totalRight, totalWrong } }
+      prefs: { dark:true, shuffleQ:false, shuffleOpt:true }
+    };
+
+    let recallTopic = "all", recallType = "all", ankiFilter = "all";
+    let activeDiagIdx = 0, activeDiagSt = "base";
+
+    let run = {
+      label:"", queue:[], idx:0, cleanPasses:0, recycledCount:0, completed:0,
+      answered:false, shuffledOpts:[]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p === "object") {
+            state.cards = p.cards || {};
+            state.prefs = { ...state.prefs, ...(p.prefs || {}) };
+          }
+        }
+      } catch(e) {}
+      applyDark();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
+    }
+
+    function getRec(id) {
+      return state.cards[id] || { streak:0, status:"new", nextDue:0, attempts:0, lapses:0, lastSeen:0, totalRight:0, totalWrong:0 };
+    }
+
+    function fmtDate(ts) {
+      return new Date(ts).toLocaleDateString("en-GB", { month:"short", day:"numeric" });
+    }
+
+    // ANKI 3-PASS ENGINE: +1d -> +4d -> +7d -> A* Mastered (+21d)
+    function recordAnki(card, isRight, isRecycledRetry) {
+      const now = Date.now();
+      const rec = { ...getRec(card.id) };
+      rec.attempts += 1;
+      rec.lastSeen = now;
+
+      if (!isRight) {
+        rec.streak = 0;
+        rec.status = "learning";
+        rec.lapses += 1;
+        rec.totalWrong += 1;
+        rec.nextDue = now;
+        state.cards[card.id] = rec;
+        saveState();
+        return { ok:false, pill:"Missed &rarr; Reset to 0/3 &amp; Recycled to end of session" };
+      }
+
+      rec.totalRight += 1;
+      if (isRecycledRetry) {
+        rec.streak = 1; rec.status = "review"; rec.nextDue = now + 1 * DAY;
+        state.cards[card.id] = rec; saveState();
+        return { ok:true, pill:`Retry Passed! 1/3 (+1d) &rarr; Returns ${fmtDate(rec.nextDue)}` };
+      }
+
+      if (rec.streak === 0) {
+        rec.streak = 1; rec.status = "review"; rec.nextDue = now + 1 * DAY;
+        state.cards[card.id] = rec; saveState();
+        return { ok:true, pill:`Pass 1/3 (+1d) &bull; Returns tomorrow (${fmtDate(rec.nextDue)})` };
+      } else if (rec.streak === 1) {
+        rec.streak = 2; rec.status = "review"; rec.nextDue = now + 4 * DAY;
+        state.cards[card.id] = rec; saveState();
+        return { ok:true, pill:`Pass 2/3 (+4d) &bull; Returns in 4 days (${fmtDate(rec.nextDue)})` };
+      } else if (rec.streak === 2) {
+        rec.streak = 3; rec.status = "review"; rec.nextDue = now + 7 * DAY;
+        state.cards[card.id] = rec; saveState();
+        return { ok:true, pill:`Pass 3/3 (+7d) &bull; Final 1-week lock-in check (${fmtDate(rec.nextDue)})` };
+      } else {
+        rec.streak = 3; rec.status = "mastered"; rec.nextDue = now + 21 * DAY;
+        state.cards[card.id] = rec; saveState();
+        return { ok:true, pill:`A* Mastered (3/3 Locked In) &bull; Maintenance in 21d (${fmtDate(rec.nextDue)})` };
+      }
+    }
+
+    function getAnkiStats(filter = "all") {
+      const now = Date.now();
+      const pool = filter === "mcq" ? MCQS : filter === "recall" ? RECALL_CARDS : ALL_ITEMS;
+      let dueNow = [], tomorrow = 0, next7 = 0, mastered = 0, upcoming = [];
+
+      pool.forEach(c => {
+        const r = state.cards[c.id];
+        if (!r || r.status === "new") return;
+        if (r.status === "mastered") mastered++;
+        if (r.nextDue <= now) dueNow.push(c);
+        else {
+          upcoming.push({ card:c, due:r.nextDue });
+          const diff = (r.nextDue - now) / DAY;
+          if (diff <= 1.2) tomorrow++;
+          if (diff <= 7) next7++;
+        }
+      });
+      upcoming.sort((a,b) => a.due - b.due);
+      return { dueNow, tomorrow, next7, mastered, upcoming: upcoming.map(x => x.card) };
+    }
+
+    function getFilteredRecallPool() {
+      return RECALL_CARDS.filter(c =>
+        (recallTopic === "all" || c.section === recallTopic) &&
+        (recallType === "all" || c.kind === recallType)
+      );
+    }
+
+    // =========================================================================
+    // 7. RENDERING ALL TABS
+    // =========================================================================
+    function renderAll() {
+      const stAll = getAnkiStats("all");
+      const stFilt = getAnkiStats(ankiFilter);
+
+      // Header & Mobile Badges
+      document.getElementById("dn-due").textContent = stAll.dueNow.length;
+      const mnDue = document.getElementById("mn-due");
+      mnDue.textContent = stAll.dueNow.length;
+      mnDue.classList.toggle("hidden", stAll.dueNow.length === 0);
+
+      // Hero Stats
+      let totR = 0, totW = 0;
+      Object.values(state.cards).forEach(r => { totR += r.totalRight; totW += r.totalWrong; });
+      const acc = (totR + totW) > 0 ? Math.round((totR / (totR + totW)) * 100) + "%" : "\u2014";
+      document.getElementById("h-due").textContent = stAll.dueNow.length;
+      document.getElementById("h-mast").textContent = `${stAll.mastered}/${ALL_ITEMS.length}`;
+      document.getElementById("h-acc").textContent = acc;
+      const hDue = document.getElementById("btn-h-due");
+      hDue.textContent = `Start Due Review (${stAll.dueNow.length})`;
+      hDue.disabled = stAll.dueNow.length === 0;
+
+      // Angle Bar
+      const angles = ["Concept & Precision","Quantitative","Diagram Mechanics","Application & Policy","A* Evaluation"];
+      const abar = document.getElementById("angle-bar");
+      abar.innerHTML = "";
+      angles.forEach(a => {
+        const cnt = MCQS.filter(q => q.angle === a).length;
+        const b = document.createElement("button");
+        b.className = "chip";
+        b.textContent = `${a} (${cnt})`;
+        b.onclick = () => startMCQ({ type:"angle", val:a });
+        abar.appendChild(b);
+      });
+
+      // 4 Practice Section Cards
+      const sc = document.getElementById("sec-cards");
+      sc.innerHTML = "";
+      SECTIONS.forEach(s => {
+        const qs = MCQS.filter(q => q.section === s.id);
+        const passed = qs.filter(q => getRec(q.id).streak >= 1).length;
+        const pct = Math.round((passed / qs.length) * 100);
+        const pills = s.specs.map(code => {
+          const sqs = MCQS.filter(q => q.specCode === code);
+          const sp = sqs.filter(q => getRec(q.id).streak >= 1).length;
+          return `<button class="spill" onclick="startMCQ({type:'spec',val:'${code}'})" title="${SPEC_TITLES[code]}">${code} (${sp}/${sqs.length})</button>`;
+        }).join("");
+        const div = document.createElement("div");
+        div.className = "card stack"; div.style.gap = "11px";
+        div.innerHTML = `
+          <div>
+            <div class="btw" style="margin-bottom:5px;">
+              <span class="bdg b-acc">Section ${s.id}</span>
+              <span class="fnt" style="font-weight:700;">${passed}/${qs.length} passed (${pct}%)</span>
+            </div>
+            <h3>${s.title}</h3>
+            <p class="mut" style="margin:4px 0 9px;">${s.desc}</p>
+            <div class="pbar"><div class="pfill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="btw">
+            <button class="btn btn-p btn-sm" onclick="startMCQ({type:'sec',val:'${s.id}'})">Practice ${s.id} (${qs.length} MCQs)</button>
+            <button class="btn btn-s btn-sm" onclick="document.getElementById('sp-${s.id}').classList.toggle('hidden')">Sub-Codes &#9662;</button>
+          </div>
+          <div id="sp-${s.id}" class="row hidden" style="gap:5px;padding-top:4px;">${pills}</div>
+        `;
+        sc.appendChild(div);
+      });
+
+      // Cold Recall Tab
+      const pool = getFilteredRecallPool();
+      const rfBtn = document.getElementById("btn-start-recall-filtered");
+      rfBtn.textContent = `Start Filtered Recall (${pool.length})`;
+      rfBtn.disabled = pool.length === 0;
+
+      const cats = [
+        { k:"def", t:"Definitions & Distinctions", d:"Exact Edexcel definitions, ceteris paribus, efficiency, public goods, adverse selection vs moral hazard.", b:"b-sk" },
+        { k:"calc", t:"Quantitative Maths (Blank-Box)", d:"10 auto-graded numeric drills: PED, TR, YED+XED, PES, CS/PS, tax incidence, welfare loss, buffer stocks.", b:"b-am" },
+        { k:"bdiag", t:"Blind Diagram Recall ([?] SVGs)", d:"All 11 Theme 1 graphs stripped to [?] labels—recall curves, shifts, Qopt, and shaded areas cold.", b:"b-pu" },
+        { k:"mech", t:"Mechanisms & A* Evaluation", d:"Chains of reasoning, 3 price mechanism functions, policy critiques, and all 4 causes of government failure.", b:"b-em" }
+      ];
+      const rgrid = document.getElementById("recall-cat-grid");
+      rgrid.innerHTML = "";
+      cats.forEach(ct => {
+        const items = RECALL_CARDS.filter(c => c.kind === ct.k && (recallTopic === "all" || c.section === recallTopic));
+        const p = items.filter(c => getRec(c.id).streak >= 1).length;
+        const d = document.createElement("div");
+        d.className = "card stack"; d.style.gap = "9px";
+        d.innerHTML = `
+          <div class="btw"><span class="bdg ${ct.b}">${ct.t}</span><span class="fnt" style="font-weight:700;">${p}/${items.length} passed</span></div>
+          <p class="mut" style="margin:0;">${ct.d}</p>
+          <button class="btn btn-s btn-sm" style="align-self:flex-start;" ${items.length?"":"disabled"} onclick="launchRunner(RECALL_CARDS.filter(c=>c.kind==='${ct.k}'&&(recallTopic==='all'||c.section===recallTopic)),'${ct.t}')">Drill ${ct.t} (${items.length})</button>
+        `;
+        rgrid.appendChild(d);
+      });
+
+      // Anki Tab
+      document.getElementById("ak-now").textContent = stFilt.dueNow.length;
+      document.getElementById("ak-tom").textContent = stFilt.tomorrow;
+      document.getElementById("ak-7d").textContent = stFilt.next7;
+      document.getElementById("ak-mas").textContent = stFilt.mastered;
+      const aDue = document.getElementById("btn-anki-due");
+      aDue.textContent = `Start Due Review (${stFilt.dueNow.length})`;
+      aDue.disabled = stFilt.dueNow.length === 0;
+      document.getElementById("btn-anki-cram").disabled = stFilt.upcoming.length === 0;
+      renderForecast();
+
+      // Spec Mastery Matrix
+      const now = Date.now();
+      const mb = document.getElementById("mat-body");
+      mb.innerHTML = "";
+      Object.keys(SPEC_TITLES).forEach(code => {
+        const mQs = MCQS.filter(q => q.specCode === code);
+        const rQs = RECALL_CARDS.filter(r => r.specCode === code);
+        const allC = [...mQs, ...rQs];
+        const mPass = mQs.filter(q => getRec(q.id).streak >= 1).length;
+        const rPass = rQs.filter(r => getRec(r.id).streak >= 1).length;
+        const anyAttempt = allC.some(c => getRec(c.id).attempts > 0);
+        const anyFail = allC.some(c => getRec(c.id).status === "learning");
+        const anyDue = allC.some(c => { const r = getRec(c.id); return r.status !== "new" && r.nextDue <= now; });
+        const allMast = allC.length > 0 && allC.every(c => getRec(c.id).status === "mastered");
+
+        let bdg = `<span class="bdg b-nt">Untested</span>`;
+        if (allMast && !anyDue) bdg = `<span class="bdg b-em">A* Mastered</span>`;
+        else if (anyDue) bdg = `<span class="bdg b-am pulse-due">Review Due</span>`;
+        else if (anyFail) bdg = `<span class="bdg b-rs">Weak</span>`;
+        else if (anyAttempt) bdg = `<span class="bdg b-sk">In Progress</span>`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="font-weight:800;color:var(--acc);white-space:nowrap;">${code}</td>
+          <td style="font-weight:600;">${SPEC_TITLES[code]}</td>
+          <td style="font-weight:700;">${mPass}/${mQs.length}</td>
+          <td style="font-weight:700;">${rQs.length ? `${rPass}/${rQs.length}` : "&mdash;"}</td>
+          <td>${bdg}</td>
+          <td style="text-align:right;"><button class="btn btn-s btn-sm" onclick="startSpecAll('${code}')">Drill</button></td>
+        `;
+        mb.appendChild(tr);
+      });
+
+      document.getElementById("opt-dark").checked = state.prefs.dark;
+      document.getElementById("opt-shufq").checked = state.prefs.shuffleQ;
+      document.getElementById("opt-shufo").checked = state.prefs.shuffleOpt;
+    }
+
+    function renderForecast() {
+      const wrap = document.getElementById("ak-forecast");
+      wrap.innerHTML = "";
+      const now = new Date();
+      const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const cnts = [0,0,0,0,0,0,0];
+      const lbls = ["Today","+1d","+2d","+3d","+4d","+5d","+6d"];
+
+      Object.values(state.cards).forEach(r => {
+        if (!r || r.status === "new" || !r.nextDue) return;
+        const d = Math.floor((r.nextDue - startToday) / DAY);
+        if (d <= 0) cnts[0]++;
+        else if (d >= 1 && d <= 6) cnts[d]++;
+      });
+
+      const mx = Math.max(1, ...cnts);
+      cnts.forEach((c, i) => {
+        const h = Math.round((c / mx) * 100);
+        const col = document.createElement("div");
+        col.className = "fcol";
+        col.innerHTML = `<div style="font-size:11px;font-weight:800;">${c}</div><div class="fbwrap"><div class="fbar ${i===0?'today':''}" style="height:${c?Math.max(8,h):0}%"></div></div><div class="fnt" style="font-size:10px;font-weight:700;">${lbls[i]}</div>`;
+        wrap.appendChild(col);
+      });
+    }
+
+    function renderDiagramVault() {
+      const sel = document.getElementById("diag-selector");
+      sel.innerHTML = "";
+      DIAGRAMS.forEach((d, i) => {
+        const b = document.createElement("button");
+        b.className = "chip" + (i === activeDiagIdx ? " active" : "");
+        b.textContent = d.title;
+        b.onclick = () => { activeDiagIdx = i; activeDiagSt = d.states[0].id; renderDiagramVault(); };
+        sel.appendChild(b);
+      });
+
+      const d = DIAGRAMS[activeDiagIdx];
+      document.getElementById("dv-spec").textContent = `Edexcel Spec ${d.spec}`;
+      document.getElementById("dv-title").textContent = d.title;
+
+      const stw = document.getElementById("dv-states");
+      stw.innerHTML = "";
+      d.states.forEach(s => {
+        const b = document.createElement("button");
+        b.className = "btn btn-sm " + (s.id === activeDiagSt ? "btn-p" : "btn-s");
+        b.textContent = s.l;
+        b.onclick = () => { activeDiagSt = s.id; renderDiagramVault(); };
+        stw.appendChild(b);
+      });
+
+      document.getElementById("dv-svg").innerHTML = renderSVG(d.id, activeDiagSt, false);
+      document.getElementById("dv-shifts").innerHTML = d.shifts.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("dv-mech").innerHTML = d.mech.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("dv-maths").innerHTML = d.maths.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("dv-eval").innerHTML = d.eval.map(x => `<li>${x}</li>`).join("");
+    }
+
+    // =========================================================================
+    // 8. NAVIGATION, FILTERS & UNIFIED RUNNER
+    // =========================================================================
+    function switchTab(t) {
+      document.getElementById("view-runner").classList.add("hidden");
+      document.getElementById("view-sum").classList.add("hidden");
+      document.getElementById("btn-exit-run").classList.add("hidden");
+      ["practice","recall","anki","diagrams","mastery"].forEach(k => {
+        document.getElementById(`tab-${k}`).classList.toggle("hidden", k !== t);
+        document.getElementById(`dn-${k}`).classList.toggle("active", k === t);
+        document.getElementById(`mn-${k}`).classList.toggle("active", k === t);
+      });
+      if (t === "diagrams") renderDiagramVault();
+      renderAll();
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+
+    function exitRunner() { switchTab("practice"); }
+
+    function setRecallTopic(t) {
+      recallTopic = t;
+      ["all","1.1","1.2","1.3","1.4"].forEach(k => document.getElementById(`rt-${k}`).classList.toggle("active", k === t));
+      renderAll();
+    }
+
+    function setRecallType(k) {
+      recallType = k;
+      ["all","def","calc","bdiag","mech"].forEach(x => document.getElementById(`rk-${x}`).classList.toggle("active", x === k));
+      renderAll();
+    }
+
+    function setAnkiFilter(f) {
+      ankiFilter = f;
+      ["all","mcq","recall"].forEach(k => document.getElementById(`af-${k}`).classList.toggle("active", k === f));
+      renderAll();
+    }
+
+    function shuffle(a) {
+      const c = [...a];
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+      return c;
+    }
+
+    function launchRunner(items, label) {
+      if (!items.length) { toast("No cards available for this filter."); return; }
+      const q = (state.prefs.shuffleQ ? shuffle(items) : [...items]).map(x => ({ ...x, _recycled:false }));
+      run = { label, queue:q, idx:0, cleanPasses:0, recycledCount:0, completed:0, answered:false, shuffledOpts:[] };
+      ["practice","recall","anki","diagrams","mastery"].forEach(k => document.getElementById(`tab-${k}`).classList.add("hidden"));
+      document.getElementById("view-sum").classList.add("hidden");
+      document.getElementById("view-runner").classList.remove("hidden");
+      document.getElementById("btn-exit-run").classList.remove("hidden");
+      renderCard();
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+
+    function startMCQ({ type, val }) {
+      let pool = MCQS, lbl = "All 100 Theme 1 MCQs";
+      if (type === "sec") { pool = MCQS.filter(q => q.section === val); lbl = `Section ${val} MCQs`; }
+      else if (type === "spec") { pool = MCQS.filter(q => q.specCode === val); lbl = `Spec ${val} MCQs`; }
+      else if (type === "angle") { pool = MCQS.filter(q => q.angle === val); lbl = `Angle: ${val}`; }
+      launchRunner(pool, lbl);
+    }
+
+    function startFilteredRecall() {
+      launchRunner(getFilteredRecallPool(), `Cold Recall (${recallTopic === "all" ? "All Topics" : recallTopic})`);
+    }
+
+    function startSpecAll(code) {
+      launchRunner(ALL_ITEMS.filter(c => c.specCode === code), `Spec ${code}: ${SPEC_TITLES[code]}`);
+    }
+
+    function startAnkiDue(f) {
+      launchRunner(getAnkiStats(f).dueNow, "Anki Review — Due Now");
+    }
+
+    function startAnkiCram(f) {
+      launchRunner(getAnkiStats(f).upcoming.slice(0, 20), "Anki Study Ahead (Upcoming)");
+    }
+
+    function renderCard() {
+      const c = run.queue[run.idx];
+      const rec = getRec(c.id);
+      run.answered = false;
+
+      document.getElementById("rn-lbl").textContent = run.label;
+      document.getElementById("rn-recycled").classList.toggle("hidden", !c._recycled);
+      document.getElementById("rn-rem").textContent = `${run.idx + 1} / ${run.queue.length}`;
+      document.getElementById("rn-pbar").style.width = `${(run.idx / run.queue.length) * 100}%`;
+
+      document.getElementById("rn-spec").textContent = `${c.specCode} ${SPEC_TITLES[c.specCode] || ""}`;
+      const tagMap = { mcq:`MCQ · ${c.angle}`, def:"Cold Recall · Definition", calc:"Cold Recall · Maths", bdiag:"Cold Recall · Blind Diagram", mech:"Cold Recall · Mechanism & Eval" };
+      document.getElementById("rn-tag").textContent = tagMap[c.kind] || c.kind;
+      document.getElementById("rn-streak").textContent = rec.status === "mastered" ? "A* Mastered (3/3)" : `Streak ${rec.streak}/3`;
+
+      // SVG Rendering (for both MCQs with diagrams AND Blind Diagram Recall)
+      const svgBox = document.getElementById("rn-svg");
+      if (c.svgId) {
+        svgBox.innerHTML = renderSVG(c.svgId, c.svgSt || "base", c.kind === "bdiag");
+        svgBox.classList.remove("hidden");
+      } else {
+        svgBox.innerHTML = "";
+        svgBox.classList.add("hidden");
+      }
+
+      document.getElementById("rn-q").innerHTML = c.question;
+      ["z-mcq","z-calc","z-flash","z-bdiag","rn-anki-pill","rn-fb","rn-selfgrade","btn-rn-next"].forEach(id => document.getElementById(id).classList.add("hidden"));
+
+      if (c.kind === "mcq") {
+        const z = document.getElementById("z-mcq"); z.classList.remove("hidden"); z.innerHTML = "";
+        let opts = c.options.map((t, i) => ({ t, ok: i === c.correctIndex }));
+        if (state.prefs.shuffleOpt) opts = shuffle(opts);
+        run.shuffledOpts = opts;
+        opts.forEach((o, i) => {
+          const b = document.createElement("button");
+          b.className = "opt";
+          b.innerHTML = `<span class="okey">${i + 1}</span><span>${o.t}</span>`;
+          b.onclick = () => answerMCQ(i);
+          z.appendChild(b);
+        });
+      } else if (c.kind === "calc") {
+        document.getElementById("z-calc").classList.remove("hidden");
+        const inp = document.getElementById("calc-inp");
+        inp.value = ""; inp.disabled = false;
+        document.getElementById("btn-calc-chk").disabled = false;
+        document.getElementById("calc-hint").textContent = c.hint || "";
+        setTimeout(() => inp.focus(), 40);
+      } else if (c.kind === "bdiag") {
+        document.getElementById("z-bdiag").classList.remove("hidden");
+        document.getElementById("btn-bdiag-rev").classList.remove("hidden");
+      } else {
+        document.getElementById("z-flash").classList.remove("hidden");
+        document.getElementById("flash-pad").value = "";
+        document.getElementById("btn-flash-rev").classList.remove("hidden");
+      }
+    }
+
+    function showFeedback(res, htmlBody) {
+      const p = document.getElementById("rn-anki-pill");
+      p.className = "bdg " + (res.ok ? "b-em" : "b-rs");
+      p.style.alignSelf = "flex-start";
+      p.innerHTML = res.pill;
+      p.classList.remove("hidden");
+
+      const fb = document.getElementById("rn-fb");
+      fb.className = "rbox " + (res.ok ? "ok" : "bad");
+      fb.innerHTML = htmlBody;
+      fb.classList.remove("hidden");
+
+      const nb = document.getElementById("btn-rn-next");
+      nb.textContent = run.idx === run.queue.length - 1 ? "Finish Session \u2192" : "Next \u2192";
+      nb.classList.remove("hidden");
+    }
+
+    function answerMCQ(i) {
+      if (run.answered) return;
+      run.answered = true;
+      const c = run.queue[run.idx];
+      const chosen = run.shuffledOpts[i];
+      document.querySelectorAll("#z-mcq .opt").forEach((b, k) => {
+        b.disabled = true;
+        if (run.shuffledOpts[k].ok) b.classList.add("ok");
+        else if (k === i && !chosen.ok) b.classList.add("bad");
+        else b.classList.add("dim");
+      });
+
+      const res = recordAnki(c, chosen.ok, c._recycled);
+      if (chosen.ok) { if (!c._recycled) run.cleanPasses++; run.completed++; }
+      else { run.recycledCount++; run.queue.push({ ...c, _recycled:true }); }
+      showFeedback(res, `<strong>A* Examiner Rationale:</strong> ${c.rationale}`);
+    }
+
+    function checkCalc() {
+      if (run.answered) return;
+      const c = run.queue[run.idx];
+      const raw = document.getElementById("calc-inp").value.trim().replace(/[£$,%\s]/g,"").replace(/m$/i,"");
+      const num = Number(raw);
+      if (!raw || Number.isNaN(num)) { toast("Enter a valid numeric value."); return; }
+
+      run.answered = true;
+      document.getElementById("calc-inp").disabled = true;
+      document.getElementById("btn-calc-chk").disabled = true;
+
+      const signOk = !c.reqSign || (c.expected < 0 ? num < 0 : num >= 0);
+      const isRight = signOk && Math.abs(num - c.expected) <= c.tol;
+      const res = recordAnki(c, isRight, c._recycled);
+      if (isRight) { if (!c._recycled) run.cleanPasses++; run.completed++; }
+      else { run.recycledCount++; run.queue.push({ ...c, _recycled:true }); }
+      showFeedback(res, `<strong>Step-by-Step Solution:</strong> ${c.answer}`);
+    }
+
+    function revealRecall() {
+      if (run.answered) return;
+      run.answered = true;
+      const c = run.queue[run.idx];
+
+      if (c.kind === "bdiag") {
+        document.getElementById("rn-svg").innerHTML = renderSVG(c.svgId, c.svgSt || "base", false);
+        document.getElementById("btn-bdiag-rev").classList.add("hidden");
+      } else {
+        document.getElementById("btn-flash-rev").classList.add("hidden");
+      }
+
+      const fb = document.getElementById("rn-fb");
+      fb.className = "rbox";
+      const list = (c.points || []).map(p => `<label class="ms-chk"><input type="checkbox"/><span>${p}</span></label>`).join("");
+      fb.innerHTML = `<div style="font-weight:800;color:var(--acc);margin-bottom:8px;">A* Mark Scheme — Tick Points You Recalled:</div><div class="stack" style="gap:6px;">${list}</div>`;
+      fb.classList.remove("hidden");
+      document.getElementById("rn-selfgrade").classList.remove("hidden");
+    }
+
+    function gradeSelf(passed) {
+      const c = run.queue[run.idx];
+      const res = recordAnki(c, passed, c._recycled);
+      if (passed) {
+        if (!c._recycled) run.cleanPasses++;
+        run.completed++;
+        toast(res.pill.replace(/&bull;|&rarr;/g, "•"));
+      } else {
+        run.recycledCount++;
+        run.queue.push({ ...c, _recycled:true });
+        toast("Reset to 0/3 & recycled to end of session");
+      }
+      nextCard();
+    }
+
+    function nextCard() {
+      if (run.idx < run.queue.length - 1) {
+        run.idx++;
+        renderCard();
+        window.scrollTo({ top:0, behavior:"smooth" });
+      } else {
+        document.getElementById("view-runner").classList.add("hidden");
+        document.getElementById("view-sum").classList.remove("hidden");
+        document.getElementById("sum-t").textContent = `${run.label} — Complete!`;
+        document.getElementById("sum-ok").textContent = run.cleanPasses;
+        document.getElementById("sum-lap").textContent = run.recycledCount;
+        document.getElementById("sum-tot").textContent = run.completed;
+        renderAll();
+      }
+    }
+
+    // =========================================================================
+    // 9. SETTINGS, BACKUP, PWA ICON & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function openSettings() { renderAll(); document.getElementById("set-modal").classList.remove("hidden"); }
+    function closeSettings() { document.getElementById("set-modal").classList.add("hidden"); }
+    function openResetConfirm() { document.getElementById("rst-modal").classList.remove("hidden"); }
+    function closeResetConfirm() { document.getElementById("rst-modal").classList.add("hidden"); }
+    function toggleDark(v) { state.prefs.dark = v; applyDark(); saveState(); }
+    function applyDark() { document.documentElement.classList.toggle("dark", state.prefs.dark); }
+    function setPref(k, v) { state.prefs[k] = v; saveState(); }
+
+    function doReset() {
+      state.cards = {}; saveState(); closeResetConfirm(); closeSettings(); renderAll(); toast("All progress reset.");
+    }
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.remove("hidden");
+      clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    function copySave() {
+      try {
+        const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+        const ta = document.createElement("textarea");
+        ta.value = code; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        toast("Save Code copied!");
+      } catch(e) { toast("Copy failed."); }
+    }
+
+    function dlJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type:"application/json" });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = u; a.download = "edexcel_9ec0_t1_v4_backup.json"; a.click();
+      URL.revokeObjectURL(u); toast("Backup downloaded.");
+    }
+
+    function applyImport(txt) {
+      try {
+        const s = txt.trim();
+        const j = s.startsWith("{") ? s : decodeURIComponent(escape(atob(s)));
+        const p = JSON.parse(j);
+        if (!p || !p.cards) throw new Error();
+        state.cards = p.cards; state.prefs = { ...state.prefs, ...(p.prefs || {}) };
+        saveState(); applyDark(); renderAll();
+        document.getElementById("imp-box").value = "";
+        toast("Progress restored!");
+      } catch(e) { toast("Invalid Save Code or JSON."); }
+    }
+
+    function importSave() { applyImport(document.getElementById("imp-box").value); }
+    function importFile(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => applyImport(ev.target.result); r.readAsText(f);
+    }
+
+    function makeIcon() {
+      try {
+        const c = document.createElement("canvas"); c.width = 180; c.height = 180;
+        const x = c.getContext("2d");
+        const g = x.createLinearGradient(0,0,180,180); g.addColorStop(0,"#0f172a"); g.addColorStop(1,"#312e81");
+        x.fillStyle = g; x.fillRect(0,0,180,180);
+        x.fillStyle = "#fde047"; x.font = "800 50px -apple-system,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
+        x.fillText("9EC0", 90, 82);
+        x.fillStyle = "#e2e8f0"; x.font = "700 20px -apple-system,sans-serif"; x.fillText("THEME 1 A*", 90, 128);
+        document.getElementById("apple-touch-icon-link").href = c.toDataURL("image/png");
+      } catch(e) {}
+    }
+
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("view-runner").classList.contains("hidden")) return;
+      const tag = document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") {
+        if (e.key === "Enter" && tag === "INPUT") { e.preventDefault(); if (!run.answered) checkCalc(); else nextCard(); }
+        return;
+      }
+      const c = run.queue[run.idx]; if (!c) return;
+      if (c.kind === "mcq" && !run.answered && ["1","2","3","4"].includes(e.key)) answerMCQ(parseInt(e.key,10) - 1);
+      else if ((c.kind === "def" || c.kind === "mech" || c.kind === "bdiag") && !run.answered && e.key === " ") { e.preventDefault(); revealRecall(); }
+      else if (run.answered && e.key === "Enter" && !document.getElementById("btn-rn-next").classList.contains("hidden")) { e.preventDefault(); nextCard(); }
+    });
+
+    makeIcon();
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
